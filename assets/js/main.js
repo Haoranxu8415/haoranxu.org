@@ -63,7 +63,7 @@
   const reveal = el => {
     el.classList.add('seen');
     // once in, drop the reveal's transition so hovers answer at their own speed
-    setTimeout(() => el.classList.add('done'), 1800);
+    setTimeout(() => el.classList.add('done'), 2400);
   };
   window.revealIn = scope => {
     const els = [...(scope || document).querySelectorAll('[data-sc]:not(.seen)')];
@@ -75,7 +75,7 @@
         reveal(en.target);
         io.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });   // once a good part of the card is on screen
     els.forEach(el => io.observe(el));
   };
   revealIn();

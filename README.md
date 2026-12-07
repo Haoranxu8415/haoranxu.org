@@ -94,7 +94,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
      cover:   'assets/images/…webp',   // or 'glyph:NAME' — a gold form from GLYPHS in tools/build.mjs
    }
    ```
-3. Keep the `<!-- build:work-head -->` and `<!-- build:work-next -->` markers in the new page (the copied template has them); the figures in the rail (`<dl>` under the work-head block) are the page's own. Run `node tools/build.mjs` — it writes the work into `works.html` (the newest becomes the feature), updates the count, and fills each work page's rail top (cover, tag, title) and its "Next ▸" card. (The deploy runs it too, but run it locally to preview.)
+3. Keep the `<!-- build:work-head -->` and `<!-- build:work-next -->` markers in the new page (the copied template has them); the figures in the rail (`<dl>` under the work-head block) are the page's own. Run `node tools/build.mjs` — it writes the work into `works.html` (the newest becomes the feature) and fills each work page's rail top (cover, tag, title) and its "Next ▸" card. (The deploy runs it too, but run it locally to preview.)
 4. Add the page to `sitemap.xml`.
 5. The newest work (by `date`) becomes the home "Now researching" line automatically.
 
@@ -107,10 +107,10 @@ python3 -m http.server 8000      # then open http://localhost:8000
    - `mini/photoN.webp` — 320px wide, quality ~72 (covers, home)
 3. Add a link to `#wall` in `gallery.html`, in series order (width/height = the thumb's pixel size; `data-s` = the series' index in `window.SERIES` at the foot of the page):
    ```html
-   <a class="pf glass" id="photoN" href="assets/images/gallery/large/photoN.webp" data-n="N" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photoN.webp" width="720" height="480" alt="Title" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 100</span></span></a>
+   <a class="pf" id="photoN" href="assets/images/gallery/large/photoN.webp" data-n="N" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photoN.webp" width="720" height="480" alt="Title" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 100</span></span></a>
    ```
    The EXIF values come from the original (`mdls photoN.JPG` on macOS); leave them out if it has none.
-   Update the count on that series' cover and in the page head. A new series is a new cover button plus an entry in `window.SERIES`.
+   Update the count on that series' cover and on the All cover. A new series is a new cover button plus an entry in `window.SERIES`.
 
 ### Home page
 
@@ -134,7 +134,7 @@ The site is plain static HTML, but a few blocks repeat or mirror `data.js`. Each
 | Block | Source | Pages |
 |---|---|---|
 | `nav` | `_partials/nav.html` | every page |
-| `works`, `works-count` | `WORKS` in `assets/js/data.js` | `works.html` |
+| `works` | `WORKS` in `assets/js/data.js` | `works.html` |
 | `work-head`, `work-next` | `WORKS` in `assets/js/data.js` | each page in `works/` |
 
 ```

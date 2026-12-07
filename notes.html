@@ -42,6 +42,32 @@
       <li><a href="contact.html">Contact</a></li></ul></nav>
     <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
   </header>
+  <script>
+    /* Page change: the bar stays put between two pages only when it looks the same on both.
+       A floating pill (page scrolled) is left to sink with its page and the next bar fades in,
+       so the two never sit on top of each other. Here, not in main.js: pagereveal fires before that runs. */
+    (() => {
+      const nav = document.getElementById('nav');
+      const off = () => (nav.style.viewTransitionName = 'none');
+      addEventListener('pageswap', e => { if (e.viewTransition && nav.classList.contains('scrolled')) off(); });
+      addEventListener('pageshow', () => (nav.style.viewTransitionName = ''));
+      addEventListener('pagereveal', e => {
+        nav.classList.toggle('scrolled', scrollY > 8);
+        // the change can be interrupted: a click, key, wheel or touch ends it at once, and the click still lands
+        const vt = e.viewTransition;
+        if (vt) {
+          const stop = () => vt.skipTransition();
+          const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+          kinds.forEach(k => addEventListener(k, stop, { capture: true, passive: true }));
+          vt.finished.finally(() => kinds.forEach(k => removeEventListener(k, stop, { capture: true })));
+        }
+        if (e.viewTransition && nav.classList.contains('scrolled')) {
+          off();
+          e.viewTransition.finished.finally(() => (nav.style.viewTransitionName = ''));
+        }
+      });
+    })();
+  </script>
   <div class="veil" id="veil">
     <nav aria-label="Pages">
       <a class="pg" href="./"><b>Home</b><small>start here</small></a>
@@ -58,7 +84,6 @@
   <main class="wrap page">
     <header class="head">
       <h1 class="disp" data-in>Notes</h1>
-      <p id="count" data-in style="--i:2"></p>
     </header>
 
     <!-- An index of titles (notes.js, from POSTS in data.js); a note opens as a glass sheet.
@@ -71,7 +96,7 @@
     </footer>
   </main>
 
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="bg"></div><article class="pg" id="pg" tabindex="-1"></article></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="bg"></div><article class="pg" id="pg" tabindex="-1"><span class="grab" aria-hidden="true"></span><button class="x glass" aria-label="Close">✕</button><div class="sc" id="sc"></div></article></div>
 
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/main.js"></script>

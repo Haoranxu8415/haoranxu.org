@@ -39,6 +39,32 @@
       <li><a href="contact.html">Contact</a></li></ul></nav>
     <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
   </header>
+  <script>
+    /* Page change: the bar stays put between two pages only when it looks the same on both.
+       A floating pill (page scrolled) is left to sink with its page and the next bar fades in,
+       so the two never sit on top of each other. Here, not in main.js: pagereveal fires before that runs. */
+    (() => {
+      const nav = document.getElementById('nav');
+      const off = () => (nav.style.viewTransitionName = 'none');
+      addEventListener('pageswap', e => { if (e.viewTransition && nav.classList.contains('scrolled')) off(); });
+      addEventListener('pageshow', () => (nav.style.viewTransitionName = ''));
+      addEventListener('pagereveal', e => {
+        nav.classList.toggle('scrolled', scrollY > 8);
+        // the change can be interrupted: a click, key, wheel or touch ends it at once, and the click still lands
+        const vt = e.viewTransition;
+        if (vt) {
+          const stop = () => vt.skipTransition();
+          const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+          kinds.forEach(k => addEventListener(k, stop, { capture: true, passive: true }));
+          vt.finished.finally(() => kinds.forEach(k => removeEventListener(k, stop, { capture: true })));
+        }
+        if (e.viewTransition && nav.classList.contains('scrolled')) {
+          off();
+          e.viewTransition.finished.finally(() => (nav.style.viewTransitionName = ''));
+        }
+      });
+    })();
+  </script>
   <div class="veil" id="veil">
     <nav aria-label="Pages">
       <a class="pg" href="./"><b>Home</b><small>start here</small></a>
@@ -55,7 +81,6 @@
   <main class="wrap page">
     <header class="head">
       <h1 class="disp" data-in>Gallery</h1>
-      <p data-in style="--i:2">18 photographs in 4 series, 2023 – 2026.</p>
     </header>
 
     <!-- Glass covers filter the wall below (gallery.js). The series are also in SERIES at the foot of this page. -->
@@ -71,24 +96,24 @@
     <!-- Every photograph, in series order. src = thumbnail; the link goes to the large copy, which the viewer shows.
          data-ex = focal length · aperture · shutter · ISO from the original's EXIF. -->
     <div class="wall" id="wall">
-        <a class="pf glass" id="photo2" href="assets/images/gallery/large/photo2.webp" data-n="2" data-s="0" data-ex="70mm · f/4 · 1/800 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo2.webp" width="720" height="1077" alt="Trees and Roadmark" decoding="async" /><span class="exif"><span>70mm</span><span>f/4</span><span>1/800 s</span><span>ISO 100</span></span></a>
-        <a class="pf glass" id="photo3" href="assets/images/gallery/large/photo3.webp" data-n="3" data-s="0" data-ex="38mm · f/4 · 1/2000 s · ISO 250" data-sc><img src="assets/images/gallery/thumbs/photo3.webp" width="720" height="1077" alt="Maple Leaves" decoding="async" /><span class="exif"><span>38mm</span><span>f/4</span><span>1/2000 s</span><span>ISO 250</span></span></a>
-        <a class="pf glass" id="photo4" href="assets/images/gallery/large/photo4.webp" data-n="4" data-s="0" data-ex="105mm · f/4 · 1/1000 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo4.webp" width="720" height="1079" alt="Leaves over Stairs" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1000 s</span><span>ISO 100</span></span></a>
-        <a class="pf glass" id="photo15" href="assets/images/gallery/large/photo15.webp" data-n="15" data-s="0" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo15.webp" width="720" height="1077" alt="Abstract Leaves" decoding="async" /></a>
-        <a class="pf glass" id="photo5" href="assets/images/gallery/large/photo5.webp" data-n="5" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo5.webp" width="720" height="1077" alt="Splitting Bamboo" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
-        <a class="pf glass" id="photo6" href="assets/images/gallery/large/photo6.webp" data-n="6" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo6.webp" width="720" height="481" alt="Bamboo Strips in the Rain" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
-        <a class="pf glass" id="photo7" href="assets/images/gallery/large/photo7.webp" data-n="7" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 3200" data-sc><img src="assets/images/gallery/thumbs/photo7.webp" width="720" height="481" alt="Painting with a Brush" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 3200</span></span></a>
-        <a class="pf glass" id="photo10" href="assets/images/gallery/large/photo10.webp" data-n="10" data-s="1" data-ex="44mm · f/4 · 1/1250 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo10.webp" width="720" height="481" alt="Holding Tea" decoding="async" /><span class="exif"><span>44mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 200</span></span></a>
-        <a class="pf glass" id="photo11" href="assets/images/gallery/large/photo11.webp" data-n="11" data-s="1" data-ex="68mm · f/4 · 1/400 s · ISO 4000" data-sc><img src="assets/images/gallery/thumbs/photo11.webp" width="720" height="481" alt="Baking Tea" decoding="async" loading="lazy" /><span class="exif"><span>68mm</span><span>f/4</span><span>1/400 s</span><span>ISO 4000</span></span></a>
-        <a class="pf glass" id="photo14" href="assets/images/gallery/large/photo14.webp" data-n="14" data-s="1" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo14.webp" width="720" height="480" alt="Fireworks" decoding="async" loading="lazy" /></a>
-        <a class="pf glass" id="photo8" href="assets/images/gallery/large/photo8.webp" data-n="8" data-s="1" data-ex="67mm · f/4 · 1/640 s · ISO 160" data-sc><img src="assets/images/gallery/thumbs/photo8.webp" width="720" height="480" alt="Hongcun Village" decoding="async" loading="lazy" /><span class="exif"><span>67mm</span><span>f/4</span><span>1/640 s</span><span>ISO 160</span></span></a>
-        <a class="pf glass" id="photo9" href="assets/images/gallery/large/photo9.webp" data-n="9" data-s="1" data-ex="105mm · f/4 · 1/2500 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo9.webp" width="720" height="480" alt="Stone in the River" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/2500 s</span><span>ISO 200</span></span></a>
-        <a class="pf glass" id="photo1" href="assets/images/gallery/large/photo1.webp" data-n="1" data-s="2" data-ex="75mm · f/2.8 · 1/25 s · ISO 320" data-sc><img src="assets/images/gallery/thumbs/photo1.webp" width="720" height="480" alt="Lamp by the Riverside" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/2.8</span><span>1/25 s</span><span>ISO 320</span></span></a>
-        <a class="pf glass" id="photo16" href="assets/images/gallery/large/photo16.webp" data-n="16" data-s="2" data-ex="75mm · f/22 · 1/160 s · ISO 640" data-sc><img src="assets/images/gallery/thumbs/photo16.webp" width="720" height="322" alt="Ancient Town and River Panorama" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/22</span><span>1/160 s</span><span>ISO 640</span></span></a>
-        <a class="pf glass" id="photo12" href="assets/images/gallery/large/photo12.webp" data-n="12" data-s="2" data-ex="105mm · f/4 · 1/250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo12.webp" width="720" height="481" alt="Suzhou&#x27;s Sunset" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/250 s</span><span>ISO 100</span></span></a>
-        <a class="pf glass" id="photo13" href="assets/images/gallery/large/photo13.webp" data-n="13" data-s="2" data-ex="105mm · f/4 · 1/1250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo13.webp" width="720" height="480" alt="Seagull in the Sky" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 100</span></span></a>
-        <a class="pf glass" id="photo17" href="assets/images/gallery/large/photo17.webp" data-n="17" data-s="3" data-ex="24mm eq. · f/1.8 · 1/12000 s · ISO 80" data-sc><img src="assets/images/gallery/thumbs/photo17.webp" width="720" height="540" alt="Sunset Over the River" decoding="async" loading="lazy" /><span class="exif"><span>24mm eq.</span><span>f/1.8</span><span>1/12000 s</span><span>ISO 80</span></span></a>
-        <a class="pf glass" id="photo18" href="assets/images/gallery/large/photo18.webp" data-n="18" data-s="3" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo18.webp" width="720" height="960" alt="Reaching for Seagulls" decoding="async" loading="lazy" /></a>
+        <a class="pf" id="photo2" href="assets/images/gallery/large/photo2.webp" data-n="2" data-s="0" data-ex="70mm · f/4 · 1/800 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo2.webp" width="720" height="1077" alt="Trees and Roadmark" decoding="async" /><span class="exif"><span>70mm</span><span>f/4</span><span>1/800 s</span><span>ISO 100</span></span></a>
+        <a class="pf" id="photo3" href="assets/images/gallery/large/photo3.webp" data-n="3" data-s="0" data-ex="38mm · f/4 · 1/2000 s · ISO 250" data-sc><img src="assets/images/gallery/thumbs/photo3.webp" width="720" height="1077" alt="Maple Leaves" decoding="async" /><span class="exif"><span>38mm</span><span>f/4</span><span>1/2000 s</span><span>ISO 250</span></span></a>
+        <a class="pf" id="photo4" href="assets/images/gallery/large/photo4.webp" data-n="4" data-s="0" data-ex="105mm · f/4 · 1/1000 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo4.webp" width="720" height="1079" alt="Leaves over Stairs" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1000 s</span><span>ISO 100</span></span></a>
+        <a class="pf" id="photo15" href="assets/images/gallery/large/photo15.webp" data-n="15" data-s="0" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo15.webp" width="720" height="1077" alt="Abstract Leaves" decoding="async" /></a>
+        <a class="pf" id="photo5" href="assets/images/gallery/large/photo5.webp" data-n="5" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo5.webp" width="720" height="1077" alt="Splitting Bamboo" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
+        <a class="pf" id="photo6" href="assets/images/gallery/large/photo6.webp" data-n="6" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo6.webp" width="720" height="481" alt="Bamboo Strips in the Rain" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
+        <a class="pf" id="photo7" href="assets/images/gallery/large/photo7.webp" data-n="7" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 3200" data-sc><img src="assets/images/gallery/thumbs/photo7.webp" width="720" height="481" alt="Painting with a Brush" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 3200</span></span></a>
+        <a class="pf" id="photo10" href="assets/images/gallery/large/photo10.webp" data-n="10" data-s="1" data-ex="44mm · f/4 · 1/1250 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo10.webp" width="720" height="481" alt="Holding Tea" decoding="async" /><span class="exif"><span>44mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 200</span></span></a>
+        <a class="pf" id="photo11" href="assets/images/gallery/large/photo11.webp" data-n="11" data-s="1" data-ex="68mm · f/4 · 1/400 s · ISO 4000" data-sc><img src="assets/images/gallery/thumbs/photo11.webp" width="720" height="481" alt="Baking Tea" decoding="async" loading="lazy" /><span class="exif"><span>68mm</span><span>f/4</span><span>1/400 s</span><span>ISO 4000</span></span></a>
+        <a class="pf" id="photo14" href="assets/images/gallery/large/photo14.webp" data-n="14" data-s="1" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo14.webp" width="720" height="480" alt="Fireworks" decoding="async" loading="lazy" /></a>
+        <a class="pf" id="photo8" href="assets/images/gallery/large/photo8.webp" data-n="8" data-s="1" data-ex="67mm · f/4 · 1/640 s · ISO 160" data-sc><img src="assets/images/gallery/thumbs/photo8.webp" width="720" height="480" alt="Hongcun Village" decoding="async" loading="lazy" /><span class="exif"><span>67mm</span><span>f/4</span><span>1/640 s</span><span>ISO 160</span></span></a>
+        <a class="pf" id="photo9" href="assets/images/gallery/large/photo9.webp" data-n="9" data-s="1" data-ex="105mm · f/4 · 1/2500 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo9.webp" width="720" height="480" alt="Stone in the River" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/2500 s</span><span>ISO 200</span></span></a>
+        <a class="pf" id="photo1" href="assets/images/gallery/large/photo1.webp" data-n="1" data-s="2" data-ex="75mm · f/2.8 · 1/25 s · ISO 320" data-sc><img src="assets/images/gallery/thumbs/photo1.webp" width="720" height="480" alt="Lamp by the Riverside" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/2.8</span><span>1/25 s</span><span>ISO 320</span></span></a>
+        <a class="pf" id="photo16" href="assets/images/gallery/large/photo16.webp" data-n="16" data-s="2" data-ex="75mm · f/22 · 1/160 s · ISO 640" data-sc><img src="assets/images/gallery/thumbs/photo16.webp" width="720" height="322" alt="Ancient Town and River Panorama" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/22</span><span>1/160 s</span><span>ISO 640</span></span></a>
+        <a class="pf" id="photo12" href="assets/images/gallery/large/photo12.webp" data-n="12" data-s="2" data-ex="105mm · f/4 · 1/250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo12.webp" width="720" height="481" alt="Suzhou&#x27;s Sunset" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/250 s</span><span>ISO 100</span></span></a>
+        <a class="pf" id="photo13" href="assets/images/gallery/large/photo13.webp" data-n="13" data-s="2" data-ex="105mm · f/4 · 1/1250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo13.webp" width="720" height="480" alt="Seagull in the Sky" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 100</span></span></a>
+        <a class="pf" id="photo17" href="assets/images/gallery/large/photo17.webp" data-n="17" data-s="3" data-ex="24mm eq. · f/1.8 · 1/12000 s · ISO 80" data-sc><img src="assets/images/gallery/thumbs/photo17.webp" width="720" height="540" alt="Sunset Over the River" decoding="async" loading="lazy" /><span class="exif"><span>24mm eq.</span><span>f/1.8</span><span>1/12000 s</span><span>ISO 80</span></span></a>
+        <a class="pf" id="photo18" href="assets/images/gallery/large/photo18.webp" data-n="18" data-s="3" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo18.webp" width="720" height="960" alt="Reaching for Seagulls" decoding="async" loading="lazy" /></a>
     </div>
 
     <footer class="foot">

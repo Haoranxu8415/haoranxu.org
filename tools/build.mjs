@@ -9,7 +9,7 @@
   Edit the source, never the block:
     nav    ← _partials/nav.html            (every page; links prefixed per folder, current section marked)
                                            — a new page goes into PAGES below (works/*.html are picked up)
-    works, works-count            ← WORKS in assets/js/data.js   (the list of works and its count in works.html)
+    works                         ← WORKS in assets/js/data.js   (the list of works in works.html)
     work-head, work-next          ← WORKS in assets/js/data.js   (each works/ page: cover, tag and title in the rail; the next work)
 
   The pages stay plain static HTML (no runtime includes), so they work without JS and
@@ -108,9 +108,6 @@ ${rest.map(w => `          <a class="nudge" data-sc href="${w.href}">${cover(w, 
         </div>`;
 }
 
-function worksCount() {
-  return `        <p>${WORKS.length} works, ${WORKS.at(-1).year} – ${WORKS[0].year}. Research, design, and photography.</p>`;
-}
 
 const workFor = page => {
   const w = WORKS.find(f => f.href === page);
@@ -133,7 +130,7 @@ function workNext(page) {
 
 /* ── Replace the blocks ── */
 function fill(html, name, content, file) {
-  // the name must end at a space or the comment's end, so "works" never matches "works-count"
+  // the name must end at a space or the comment's end, so "work" never matches "work-head"
   const re = new RegExp(`(<!-- build:${name}(?=[ \\t]|-->)[^>]*-->)[\\s\\S]*?([ \\t]*<!-- /build:${name} -->)`);
   if (!re.test(html)) throw new Error(`${file}: no <!-- build:${name} --> … <!-- /build:${name} --> markers`);
   return html.replace(re, (_, open, close) => `${open}\n${content}\n${close}`);
@@ -151,7 +148,7 @@ for (const f of htmlFiles)
 const changed = PAGES.map(([file, root, current]) => {
   const before = read(file);
   let after = fill(before, 'nav', nav(root, current), file);
-  if (file === 'works.html') after = fill(fill(after, 'works', works(), file), 'works-count', worksCount(), file);
+  if (file === 'works.html') after = fill(after, 'works', works(), file);
   if (file.startsWith('works/')) after = fill(fill(after, 'work-head', workHead(file), file), 'work-next', workNext(file), file);
   return [file, before, after];
 }).filter(([, before, after]) => after !== before);

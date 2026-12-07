@@ -70,7 +70,7 @@
   function layKit() {
     const set = phone() ? PHONE : DESK;
     kit.innerHTML = set.map(([i, l, t, w, r], n) =>
-      `<div class="g glass" role="listitem" aria-label="${KIT[i].name}" style="--i:${n};left:${l}%;top:${t}%;` +
+      `<div class="g" role="listitem" aria-label="${KIT[i].name}" style="--i:${n};left:${l}%;top:${t}%;` +
       `width:${phone() ? w + 'vw' : `clamp(${w * 9}px, ${w}vw, ${w * 15}px)`};transform:rotate(${r}deg)">` +
       `${kitSVG(KIT[i])}<span class="nmk">${KIT[i].name}</span></div>`).join('');
   }
@@ -119,14 +119,25 @@
       `<p class="x">${p[1].title} · ${p[2].title}</p><p class="go">All notes →</p></div></a>`;
   window.revealIn?.(document.getElementById('doors'));
 
-  /* ── Depth: the name, the print, the kit and the words drift apart with the pointer ── */
+  /* ── Depth: the name, the print, the kit and the words drift apart with the pointer ──
+     The pointer sets a target; every frame each layer moves a share of the way there, so a fast
+     back-and-forth reads as one smooth curve instead of restarting a transition on every move. */
   const hero = document.getElementById('hero');
-  const layers = [...hero.querySelectorAll('[data-d]')];
+  const layers = [...hero.querySelectorAll('[data-d]')].map(el => ({ el, d: +el.dataset.d }));
   if (FINE && !REDUCED) {
-    hero.addEventListener('pointermove', e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      layers.forEach(el => { const d = +el.dataset.d; el.style.transform = `translate3d(${x * d * 2}px, ${y * d * 1.2}px, 0)`; });
-    });
-    hero.addEventListener('pointerleave', () => layers.forEach(el => (el.style.transform = '')));
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0;
+    const frame = now => {
+      // the same feel at any refresh rate: about 7% of the way per 60 Hz frame
+      const dt = Math.min(64, now - (last || now)) || 16.7; last = now;
+      const k = 1 - Math.pow(1 - 0.07, dt / 16.7);
+      x += (tx - x) * k; y += (ty - y) * k;
+      for (const { el, d } of layers)
+        el.style.transform = `translate3d(${(x * d * 2).toFixed(2)}px, ${(y * d * 1.2).toFixed(2)}px, 0)`;
+      if (Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005) raf = requestAnimationFrame(frame);
+      else { raf = 0; last = 0; }
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    hero.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; go(); });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
   }
 })();

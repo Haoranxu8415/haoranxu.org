@@ -3,7 +3,7 @@
  * Depends on: data.js (POSTS, localDate, formatDate), marked.js (deferred in <head>, runs first).
  *
  * To add a note: drop a .md file in /posts/ and add one entry to POSTS in data.js —
- * the index, the count and the home page's "Lately writing" line all follow.
+ * the index and the home page's "Lately writing" line all follow.
  *
  * notes.html#post-N opens that note (the home page links there). The note bodies load from
  * /posts/, which robots.txt keeps out of search on purpose.
@@ -14,6 +14,7 @@
   const list = document.getElementById('list');
   const sheet = document.getElementById('sheet');
   const pg = document.getElementById('pg');
+  const sc = document.getElementById('sc');   // the scrolling text inside the sheet
   const bg = sheet.querySelector('.bg');
 
   // A line of the old front-matter style, if a file still carries one
@@ -22,9 +23,6 @@
   // The first paragraph that isn't a heading: the line under the title in the index
   const leadOf = md => (md.split(/\n\s*\n/).find(s => s.trim() && !/^\s*[#>]/.test(s)) || '').replace(/[*_`]/g, '').trim();
 
-  const ys = P.map(p => p.date.slice(0, 4));
-  document.getElementById('count').textContent =
-    `${P.length} notes, ${ys.at(-1)} – ${ys[0]}. Things I thought about long enough to write down.`;
 
   // The index first, from data.js alone; each line's opening sentence and length fill in as the files arrive
   list.innerHTML = P.map((p, i) =>
@@ -55,16 +53,15 @@
     try { body = marked.parse(await texts[i]); }
     catch (err) { body = `<p>Could not load this note. (${err.message})</p>`; }
     if (current !== i) return;
-    pg.innerHTML =
-      `<span class="grab" aria-hidden="true"></span><button class="x glass" aria-label="Close">✕</button>` +
+    sc.innerHTML =
       `${meta(p)}<h2 id="sheet-t">${p.title}</h2><div class="prose">${body}</div>` +
       `<p class="end">${formatDate(p.date)}</p>` +
       `<div class="nx">` +
         (earlier ? `<button data-i="${i + 1}"><span class="k">← Earlier</span><br><span class="seam">${earlier.title}</span></button>` : '<span></span>') +
         (later ? `<button class="later" data-i="${i - 1}"><span class="k">Later →</span><br><span class="seam">${later.title}</span></button>` : '') +
       `</div>`;
-    pg.querySelectorAll('.prose a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
-    pg.scrollTop = 0;
+    sc.querySelectorAll('.prose a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    sc.scrollTop = 0;
     sheet.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     history.replaceState(null, '', '#' + p.id);
@@ -104,7 +101,7 @@
   /* ── On a phone: pull the sheet down from its top to put it away ── */
   let sy = null, dy = 0;
   pg.addEventListener('touchstart', e => {
-    sy = pg.scrollTop <= 0 ? e.touches[0].clientY : null;
+    sy = sc.scrollTop <= 0 ? e.touches[0].clientY : null;
     dy = 0;
     pg.style.transition = 'none';
   }, { passive: true });

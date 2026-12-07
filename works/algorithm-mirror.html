@@ -39,6 +39,32 @@
       <li><a href="../contact.html">Contact</a></li></ul></nav>
     <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
   </header>
+  <script>
+    /* Page change: the bar stays put between two pages only when it looks the same on both.
+       A floating pill (page scrolled) is left to sink with its page and the next bar fades in,
+       so the two never sit on top of each other. Here, not in main.js: pagereveal fires before that runs. */
+    (() => {
+      const nav = document.getElementById('nav');
+      const off = () => (nav.style.viewTransitionName = 'none');
+      addEventListener('pageswap', e => { if (e.viewTransition && nav.classList.contains('scrolled')) off(); });
+      addEventListener('pageshow', () => (nav.style.viewTransitionName = ''));
+      addEventListener('pagereveal', e => {
+        nav.classList.toggle('scrolled', scrollY > 8);
+        // the change can be interrupted: a click, key, wheel or touch ends it at once, and the click still lands
+        const vt = e.viewTransition;
+        if (vt) {
+          const stop = () => vt.skipTransition();
+          const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+          kinds.forEach(k => addEventListener(k, stop, { capture: true, passive: true }));
+          vt.finished.finally(() => kinds.forEach(k => removeEventListener(k, stop, { capture: true })));
+        }
+        if (e.viewTransition && nav.classList.contains('scrolled')) {
+          off();
+          e.viewTransition.finished.finally(() => (nav.style.viewTransitionName = ''));
+        }
+      });
+    })();
+  </script>
   <div class="veil" id="veil">
     <nav aria-label="Pages">
       <a class="pg" href="../"><b>Home</b><small>start here</small></a>
@@ -69,9 +95,9 @@
           <p>That moment tends to make people uncomfortable. That discomfort is the point.</p>
           <p>Built with HTML, CSS, and vanilla JavaScript. I handled the frontend architecture, the full visual design, and was involved in the discussions around the recommendation logic.</p>
           <div class="imgs">
-            <div class="fr glass"><img src="../assets/images/bubbles/proj1.webp" alt="Information Bubbles — swipe interface" loading="eager" fetchpriority="high" /></div>
-            <div class="fr glass"><img src="../assets/images/bubbles/proj2.webp" alt="Information Bubbles — interaction tracking" loading="lazy" /></div>
-            <div class="fr glass"><img src="../assets/images/bubbles/proj3.webp" alt="Information Bubbles — personalisation summary" loading="lazy" /></div>
+            <div class="fr"><img src="../assets/images/bubbles/proj1.webp" alt="Information Bubbles — swipe interface" loading="eager" fetchpriority="high" /></div>
+            <div class="fr"><img src="../assets/images/bubbles/proj2.webp" alt="Information Bubbles — interaction tracking" loading="lazy" /></div>
+            <div class="fr"><img src="../assets/images/bubbles/proj3.webp" alt="Information Bubbles — personalisation summary" loading="lazy" /></div>
           </div>
         <!-- build:work-next — generated from WORKS in assets/js/data.js by tools/build.mjs -->
           <a class="nextw glass lift" href="wyef-shadow-walker.html"><div><span class="k">Next ▸ <b>Business · Design</b> · 2024</span><h3><span class="seam">WYEF · Shadow Walker</span></h3></div><div class="cov"><svg viewBox="0 0 320 200" aria-hidden="true"><circle cx="92" cy="62" r="26" fill="url(#glow)"/><circle cx="92" cy="62" r="11" fill="#FFF3DA"/><polygon points="168,150 186,150 300,176 222,176" fill="url(#shade)"/><rect x="166" y="92" width="22" height="58" rx="5" fill="url(#body)"/><circle cx="177" cy="80" r="10" fill="url(#lit)"/><rect x="166" y="92" width="22" height="5" rx="2.5" fill="#FFF3DA" opacity=".85"/><ellipse cx="177" cy="151" rx="30" ry="4" fill="#7A5C31" opacity=".2"/></svg></div></a>
