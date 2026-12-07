@@ -56,6 +56,7 @@
         // the change can be interrupted: a click, key, wheel or touch ends it at once, and the click still lands
         const vt = e.viewTransition;
         if (vt) {
+          vt.ready.catch(() => 0);   // a skipped or aborted change is not an error
           const stop = () => vt.skipTransition();
           const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
           kinds.forEach(k => addEventListener(k, stop, { capture: true, passive: true }));
