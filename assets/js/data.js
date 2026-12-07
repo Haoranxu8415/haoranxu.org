@@ -14,6 +14,8 @@
  *   excerpt One or two sentences for the card on works.html (plain text)
  *   stats   Optional key figures shown under the excerpt: [[value, label], …] — only
  *           figures stated on the work's own page
+ *   cover   What the work's cover shows: an image path from the site root, or 'glyph:NAME' for one of
+ *           the gold forms drawn in tools/build.mjs (GLYPHS) — for work with no photograph of its own
  *
  * POSTS fields:
  *   id      Anchor id used on notes.html  e.g. "post-1"
@@ -42,6 +44,7 @@ const WORKS = [
     tag:   'Research · LLM',
     date:  '2026-01-01',
     href:  'works/dark-patterns.html',
+    cover: 'glyph:bars',
     stats: [['5', 'models'], ['4,800', 'API calls'], ['4,619', 'observations'], ['8', 'products']],
     excerpt: 'An ongoing study into whether visual design in AI-powered shopping interfaces can independently shift model judgement, beyond what the numbers alone convey.',
   },
@@ -50,6 +53,7 @@ const WORKS = [
     tag:   'Design · Web',
     date:  '2025-01-01',
     href:  'works/algorithm-mirror.html',
+    cover: 'assets/images/bubbles/proj1.webp',
     excerpt: 'An interactive prototype simulating social media recommendation algorithms. Users experience firsthand how their own behaviour shapes what they see, and what that reveals about them.',
   },
   {
@@ -57,6 +61,7 @@ const WORKS = [
     tag:   'Business · Design',
     date:  '2024-01-01',
     href:  'works/wyef-shadow-walker.html',
+    cover: 'glyph:shadow',
     stats: [['Best Narrative', 'award'], ['Bronze', 'global finish'], ['Top 20', 'of 76 teams']],
     excerpt: 'A business concept for a stealth-adventure game, designed and produced under competition pressure. Responsible for visual concept design and the narrative video.',
   },
@@ -65,6 +70,7 @@ const WORKS = [
     tag:   'Photography',
     date:  '2023-01-01',
     href:  'works/kexue-island.html',
+    cover: 'assets/images/kexue/kexue02.webp',
     excerpt: 'Winter light over a still lake and bare forest in Hefei, 2023. The first time I went somewhere specifically to photograph.',
   },
 ];

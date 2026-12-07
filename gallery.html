@@ -11,266 +11,105 @@
   <meta property="og:title"       content="Gallery — Haoran Xu" />
   <meta property="og:description" content="A photography gallery by Haoran Xu — landscapes, street scenes, and quiet moments." />
   <meta property="og:image"       content="https://haoranxu.org/assets/images/gallery/large/photo1.webp" />
-  <link rel="icon" type="image/png" href="assets/images/icon.png" />
-  <link rel="apple-touch-icon" href="assets/images/icon.png" />
-  <meta name="theme-color" content="#0A1C16" />
-  <meta name="color-scheme" content="dark" />
-  <!-- Self-hosted fonts (see style.css §0); preload the two used above the fold -->
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/images/icon-180.png" />
+  <meta name="theme-color" content="#FBFAF7" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="page-gallery">
-
-  <div class="top-bar" aria-hidden="true"></div>
-
+<body>
   <!-- build:nav — generated from _partials/nav.html by tools/build.mjs; edit that, not this -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DA"/><stop offset=".45" stop-color="#E3CB98"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#EFDDB4"/><stop offset=".5" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8955C"/><stop offset="1" stop-color="#7A5C31"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5C31" stop-opacity=".55"/><stop offset="1" stop-color="#7A5C31" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#E3CB98"/><stop offset="1" stop-color="#B8955C"/></radialGradient>
+  </defs></svg>
+  <header class="nav" id="nav">
     <a href="./" class="nav-logo">Haoran Xu</a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-wrapper">
-      <p class="nav-index" aria-hidden="true">Index</p>
-      <ul class="nav-links">
-        <li><a href="./"><span class="nav-label">Home</span><span class="nav-desc" aria-hidden="true">start here</span></a></li>
-        <li><a href="gallery.html" class="active"><span class="nav-label">Gallery</span><span class="nav-desc" aria-hidden="true">photographs</span></a></li>
-        <li><a href="works.html"><span class="nav-label">Works</span><span class="nav-desc" aria-hidden="true">research</span></a></li>
-        <li><a href="notes.html"><span class="nav-label">Notes</span><span class="nav-desc" aria-hidden="true">writing</span></a></li>
-        <li><a href="contact.html"><span class="nav-label">Contact</span><span class="nav-desc" aria-hidden="true">say hello</span></a></li>
-      </ul>
-      <div class="nav-foot">
-        <a class="mail" href="mailto:me@haoranxu.org">me@haoranxu.org</a>
-        <div class="row">
-          <a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+    <nav aria-label="Main"><ul class="nav-links"><li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="./">Home</a></li>
+      <li><a href="gallery.html" class="on" aria-current="page">Gallery</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="notes.html">Notes</a></li>
+      <li><a href="contact.html">Contact</a></li></ul></nav>
+    <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
+  </header>
+  <div class="veil" id="veil">
+    <nav aria-label="Pages">
+      <a class="pg" href="./"><b>Home</b><small>start here</small></a>
+      <a class="pg on" href="gallery.html"><b>Gallery</b><small>photographs</small></a>
+      <a class="pg" href="works.html"><b>Works</b><small>research</small></a>
+      <a class="pg" href="notes.html"><b>Notes</b><small>writing</small></a>
+      <a class="pg" href="contact.html"><b>Contact</b><small>say hello</small></a>
+    </nav>
+    <span class="vk kit" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M62 36L71 14H101L110 36Z" fill="url(#body)"/><rect x="8" y="34" width="144" height="68" rx="16" fill="url(#body)"/><rect x="8" y="34" width="34" height="68" rx="16" fill="url(#deep)" opacity=".55"/><rect x="22" y="24" width="16" height="10" rx="4" fill="url(#deep)"/><circle cx="98" cy="68" r="28" fill="url(#deep)"/><circle cx="98" cy="68" r="21" fill="url(#glow)"/><circle cx="98" cy="68" r="9" fill="#9C7A45" opacity=".5"/></svg></span>
+    <p class="vfoot"><a href="mailto:me@haoranxu.org">me@haoranxu.org</a><a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
   <!-- /build:nav -->
 
-  <div class="page-wrapper">
-    <div class="page-content">
+  <main class="wrap page">
+    <header class="head">
+      <h1 class="disp" data-in>Gallery</h1>
+      <p data-in style="--i:2">18 photographs in 4 series, 2023 – 2026.</p>
+    </header>
 
-      <div class="gallery-header">
-        <h1 class="section-heading">Gallery</h1>
-        <span class="gallery-count">4 rolls · 18 frames · 2023 – 2026</span>
-      </div>
+    <!-- Glass covers filter the wall below (gallery.js). The series are also in SERIES at the foot of this page. -->
+    <nav class="covers" id="covers" aria-label="Series">
+        <button class="cover glass" data-s="all" aria-pressed="true"><span class="ci all"><img src="assets/images/gallery/mini/photo6.webp" alt="" /><img src="assets/images/gallery/mini/photo17.webp" alt="" /><img src="assets/images/gallery/mini/photo13.webp" alt="" /><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>All</b><small>18 photographs</small></button>
+        <button class="cover glass" data-s="0" aria-pressed="false" data-story="works/kexue-island.html"><span class="ci"><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>A Winter&#x27;s Light</b><small>Hefei · December 2023 · 4</small></button>
+        <button class="cover glass" data-s="1" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo5.webp" alt="" /></span><b>Hongcun</b><small>Anhui · April 2024 · 8</small></button>
+        <button class="cover glass" data-s="2" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo1.webp" alt="" /></span><b>Along the Water</b><small>2023 – 2024 · 4</small></button>
+        <button class="cover glass" data-s="3" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo17.webp" alt="" /></span><b>A New Chapter</b><small>Vancouver · September 2026 · 2</small></button>
+    </nav>
+    <p class="story" id="story" aria-live="polite"></p>
 
-      <!-- Index of rolls: what, where, when, how many — the first thing a visitor reads -->
-      <nav class="roll-index" aria-label="Rolls">
-        <a href="#roll-1" class="ri"><span class="ri-k">Roll 01 · 04 frames</span><span class="ri-t">A Winter's Light</span><span class="ri-m">Hefei · December 2023</span></a>
-        <a href="#roll-2" class="ri"><span class="ri-k">Roll 02 · 08 frames</span><span class="ri-t">Hongcun</span><span class="ri-m">Anhui · April 2024</span></a>
-        <a href="#roll-3" class="ri"><span class="ri-k">Roll 03 · 04 frames</span><span class="ri-t">Along the Water</span><span class="ri-m">2023 – 2024</span></a>
-        <a href="#roll-4" class="ri"><span class="ri-k">Roll 04 · 02 frames</span><span class="ri-t">A New Chapter</span><span class="ri-m">Vancouver · September 2026</span></a>
-      </nav>
-
-      <!-- Each roll: frames in shooting order. src = thumbnail, data-full = full-res for the viewer.
-           main.js sets them in justified rows; .exif = focal length · aperture · shutter · ISO from the
-           original's EXIF (shown on hover). Numbers run across the whole gallery. -->
-      <section class="roll" id="roll-1" aria-labelledby="roll-1-t">
-        <header class="roll-head">
-          <span class="rh-k">Roll 01</span>
-          <h2 class="rh-t" id="roll-1-t">A Winter's Light</h2>
-          <span class="rh-m">Hefei · December 2023 · 4 frames</span>
-          <a class="rh-l" href="works/kexue-island.html">The story →</a>
-        </header>
-        <div class="roll-frames">
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo2.webp" width="720" height="1077" decoding="async"
-                 data-full="assets/images/gallery/large/photo2.webp" alt="Trees and Roadmark" loading="eager"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>70mm</span><span>f/4</span><span>1/800 s</span><span>ISO 100</span></span></span>
-            <span class="cap"><span class="n">01 ▸</span><span class="t">Trees and Roadmark</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo3.webp" width="720" height="1077" decoding="async"
-                 data-full="assets/images/gallery/large/photo3.webp" alt="Maple Leaves" loading="eager"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>38mm</span><span>f/4</span><span>1/2000 s</span><span>ISO 250</span></span></span>
-            <span class="cap"><span class="n">02 ▸</span><span class="t">Maple Leaves</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo4.webp" width="720" height="1079" decoding="async"
-                 data-full="assets/images/gallery/large/photo4.webp" alt="Leaves over Stairs" loading="eager"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1000 s</span><span>ISO 100</span></span></span>
-            <span class="cap"><span class="n">03 ▸</span><span class="t">Leaves over Stairs</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo15.webp" width="720" height="1077" decoding="async"
-                 data-full="assets/images/gallery/large/photo15.webp" alt="Abstract Leaves" loading="eager"
-                 onerror="this.closest('.shot').style.display='none'" /></span>
-            <span class="cap"><span class="n">04 ▸</span><span class="t">Abstract Leaves</span></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="roll" id="roll-2" aria-labelledby="roll-2-t">
-        <header class="roll-head">
-          <span class="rh-k">Roll 02</span>
-          <h2 class="rh-t" id="roll-2-t">Hongcun</h2>
-          <span class="rh-m">Anhui · April 2024 · 8 frames</span>
-        </header>
-        <div class="roll-frames">
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo5.webp" width="720" height="1077" decoding="async"
-                 data-full="assets/images/gallery/large/photo5.webp" alt="Splitting Bamboo" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></span>
-            <span class="cap"><span class="n">05 ▸</span><span class="t">Splitting Bamboo</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo6.webp" width="720" height="481" decoding="async"
-                 data-full="assets/images/gallery/large/photo6.webp" alt="Bamboo Strips in the Rain" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></span>
-            <span class="cap"><span class="n">06 ▸</span><span class="t">Bamboo Strips in the Rain</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo7.webp" width="720" height="481" decoding="async"
-                 data-full="assets/images/gallery/large/photo7.webp" alt="Painting with a Brush" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 3200</span></span></span>
-            <span class="cap"><span class="n">07 ▸</span><span class="t">Painting with a Brush</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo10.webp" width="720" height="481" decoding="async"
-                 data-full="assets/images/gallery/large/photo10.webp" alt="Holding Tea" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>44mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 200</span></span></span>
-            <span class="cap"><span class="n">08 ▸</span><span class="t">Holding Tea</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo11.webp" width="720" height="481" decoding="async"
-                 data-full="assets/images/gallery/large/photo11.webp" alt="Baking Tea" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>68mm</span><span>f/4</span><span>1/400 s</span><span>ISO 4000</span></span></span>
-            <span class="cap"><span class="n">09 ▸</span><span class="t">Baking Tea</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo14.webp" width="720" height="480" decoding="async"
-                 data-full="assets/images/gallery/large/photo14.webp" alt="Fireworks" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /></span>
-            <span class="cap"><span class="n">10 ▸</span><span class="t">Fireworks</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo8.webp" width="720" height="480" decoding="async"
-                 data-full="assets/images/gallery/large/photo8.webp" alt="Hongcun Village" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>67mm</span><span>f/4</span><span>1/640 s</span><span>ISO 160</span></span></span>
-            <span class="cap"><span class="n">11 ▸</span><span class="t">Hongcun Village</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo9.webp" width="720" height="480" decoding="async"
-                 data-full="assets/images/gallery/large/photo9.webp" alt="Stone in the River" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/2500 s</span><span>ISO 200</span></span></span>
-            <span class="cap"><span class="n">12 ▸</span><span class="t">Stone in the River</span></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="roll" id="roll-3" aria-labelledby="roll-3-t">
-        <header class="roll-head">
-          <span class="rh-k">Roll 03</span>
-          <h2 class="rh-t" id="roll-3-t">Along the Water</h2>
-          <span class="rh-m">2023 – 2024 · 4 frames</span>
-        </header>
-        <div class="roll-frames">
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo1.webp" width="720" height="480" decoding="async"
-                 data-full="assets/images/gallery/large/photo1.webp" alt="Lamp by the Riverside" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>75mm</span><span>f/2.8</span><span>1/25 s</span><span>ISO 320</span></span></span>
-            <span class="cap"><span class="n">13 ▸</span><span class="t">Lamp by the Riverside</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo16.webp" width="720" height="322" decoding="async"
-                 data-full="assets/images/gallery/large/photo16.webp" alt="Ancient Town and River Panorama" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>75mm</span><span>f/22</span><span>1/160 s</span><span>ISO 640</span></span></span>
-            <span class="cap"><span class="n">14 ▸</span><span class="t">Ancient Town and River Panorama</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo12.webp" width="720" height="481" decoding="async"
-                 data-full="assets/images/gallery/large/photo12.webp" alt="Suzhou's Sunset" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/250 s</span><span>ISO 100</span></span></span>
-            <span class="cap"><span class="n">15 ▸</span><span class="t">Suzhou's Sunset</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo13.webp" width="720" height="480" decoding="async"
-                 data-full="assets/images/gallery/large/photo13.webp" alt="Seagull in the Sky" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 100</span></span></span>
-            <span class="cap"><span class="n">16 ▸</span><span class="t">Seagull in the Sky</span></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="roll" id="roll-4" aria-labelledby="roll-4-t">
-        <header class="roll-head">
-          <span class="rh-k">Roll 04</span>
-          <h2 class="rh-t" id="roll-4-t">A New Chapter</h2>
-          <span class="rh-m">Vancouver · September 2026 · 2 frames</span>
-        </header>
-        <div class="roll-frames">
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo17.webp" width="720" height="540" decoding="async"
-                 data-full="assets/images/gallery/large/photo17.webp" alt="Sunset Over the River" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>24mm eq.</span><span>f/1.8</span><span>1/12000 s</span><span>ISO 80</span></span></span>
-            <span class="cap"><span class="n">17 ▸</span><span class="t">Sunset Over the River</span></span>
-          </div>
-          <div class="shot">
-            <span class="print"><img src="assets/images/gallery/thumbs/photo18.webp" width="720" height="960" decoding="async"
-                 data-full="assets/images/gallery/large/photo18.webp" alt="Reaching for Seagulls" loading="lazy"
-                 onerror="this.closest('.shot').style.display='none'" /></span>
-            <span class="cap"><span class="n">18 ▸</span><span class="t">Reaching for Seagulls</span></span>
-          </div>
-        </div>
-      </section>
-
-      <footer class="gallery-foot">
-        <span class="end">— end of the last roll</span>
-        <p class="gallery-license">
-          © 2026 Haoran Xu ·
-          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
-          <span class="gallery-footer-icons">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="Creative Commons">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="Attribution">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NonCommercial">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="ShareAlike">
-          </span>
-        </p>
-      </footer>
-
-      <p id="gallery-empty" style="
-        color: var(--text-dim);
-        font-size: 12px;
-        letter-spacing: .06em;
-        text-align: center;
-        padding: 48px 0;
-        display: none;
-      ">
-        Photos coming soon.
-      </p>
-
-
+    <!-- Every photograph, in series order. src = thumbnail; the link goes to the large copy, which the viewer shows.
+         data-ex = focal length · aperture · shutter · ISO from the original's EXIF. -->
+    <div class="wall" id="wall">
+        <a class="pf glass" id="photo2" href="assets/images/gallery/large/photo2.webp" data-n="2" data-s="0" data-ex="70mm · f/4 · 1/800 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo2.webp" width="720" height="1077" alt="Trees and Roadmark" decoding="async" /><span class="exif"><span>70mm</span><span>f/4</span><span>1/800 s</span><span>ISO 100</span></span></a>
+        <a class="pf glass" id="photo3" href="assets/images/gallery/large/photo3.webp" data-n="3" data-s="0" data-ex="38mm · f/4 · 1/2000 s · ISO 250" data-sc><img src="assets/images/gallery/thumbs/photo3.webp" width="720" height="1077" alt="Maple Leaves" decoding="async" /><span class="exif"><span>38mm</span><span>f/4</span><span>1/2000 s</span><span>ISO 250</span></span></a>
+        <a class="pf glass" id="photo4" href="assets/images/gallery/large/photo4.webp" data-n="4" data-s="0" data-ex="105mm · f/4 · 1/1000 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo4.webp" width="720" height="1079" alt="Leaves over Stairs" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1000 s</span><span>ISO 100</span></span></a>
+        <a class="pf glass" id="photo15" href="assets/images/gallery/large/photo15.webp" data-n="15" data-s="0" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo15.webp" width="720" height="1077" alt="Abstract Leaves" decoding="async" /></a>
+        <a class="pf glass" id="photo5" href="assets/images/gallery/large/photo5.webp" data-n="5" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo5.webp" width="720" height="1077" alt="Splitting Bamboo" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
+        <a class="pf glass" id="photo6" href="assets/images/gallery/large/photo6.webp" data-n="6" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 2500" data-sc><img src="assets/images/gallery/thumbs/photo6.webp" width="720" height="481" alt="Bamboo Strips in the Rain" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 2500</span></span></a>
+        <a class="pf glass" id="photo7" href="assets/images/gallery/large/photo7.webp" data-n="7" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 3200" data-sc><img src="assets/images/gallery/thumbs/photo7.webp" width="720" height="481" alt="Painting with a Brush" decoding="async" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 3200</span></span></a>
+        <a class="pf glass" id="photo10" href="assets/images/gallery/large/photo10.webp" data-n="10" data-s="1" data-ex="44mm · f/4 · 1/1250 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo10.webp" width="720" height="481" alt="Holding Tea" decoding="async" /><span class="exif"><span>44mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 200</span></span></a>
+        <a class="pf glass" id="photo11" href="assets/images/gallery/large/photo11.webp" data-n="11" data-s="1" data-ex="68mm · f/4 · 1/400 s · ISO 4000" data-sc><img src="assets/images/gallery/thumbs/photo11.webp" width="720" height="481" alt="Baking Tea" decoding="async" loading="lazy" /><span class="exif"><span>68mm</span><span>f/4</span><span>1/400 s</span><span>ISO 4000</span></span></a>
+        <a class="pf glass" id="photo14" href="assets/images/gallery/large/photo14.webp" data-n="14" data-s="1" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo14.webp" width="720" height="480" alt="Fireworks" decoding="async" loading="lazy" /></a>
+        <a class="pf glass" id="photo8" href="assets/images/gallery/large/photo8.webp" data-n="8" data-s="1" data-ex="67mm · f/4 · 1/640 s · ISO 160" data-sc><img src="assets/images/gallery/thumbs/photo8.webp" width="720" height="480" alt="Hongcun Village" decoding="async" loading="lazy" /><span class="exif"><span>67mm</span><span>f/4</span><span>1/640 s</span><span>ISO 160</span></span></a>
+        <a class="pf glass" id="photo9" href="assets/images/gallery/large/photo9.webp" data-n="9" data-s="1" data-ex="105mm · f/4 · 1/2500 s · ISO 200" data-sc><img src="assets/images/gallery/thumbs/photo9.webp" width="720" height="480" alt="Stone in the River" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/2500 s</span><span>ISO 200</span></span></a>
+        <a class="pf glass" id="photo1" href="assets/images/gallery/large/photo1.webp" data-n="1" data-s="2" data-ex="75mm · f/2.8 · 1/25 s · ISO 320" data-sc><img src="assets/images/gallery/thumbs/photo1.webp" width="720" height="480" alt="Lamp by the Riverside" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/2.8</span><span>1/25 s</span><span>ISO 320</span></span></a>
+        <a class="pf glass" id="photo16" href="assets/images/gallery/large/photo16.webp" data-n="16" data-s="2" data-ex="75mm · f/22 · 1/160 s · ISO 640" data-sc><img src="assets/images/gallery/thumbs/photo16.webp" width="720" height="322" alt="Ancient Town and River Panorama" decoding="async" loading="lazy" /><span class="exif"><span>75mm</span><span>f/22</span><span>1/160 s</span><span>ISO 640</span></span></a>
+        <a class="pf glass" id="photo12" href="assets/images/gallery/large/photo12.webp" data-n="12" data-s="2" data-ex="105mm · f/4 · 1/250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo12.webp" width="720" height="481" alt="Suzhou&#x27;s Sunset" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/250 s</span><span>ISO 100</span></span></a>
+        <a class="pf glass" id="photo13" href="assets/images/gallery/large/photo13.webp" data-n="13" data-s="2" data-ex="105mm · f/4 · 1/1250 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photo13.webp" width="720" height="480" alt="Seagull in the Sky" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/1250 s</span><span>ISO 100</span></span></a>
+        <a class="pf glass" id="photo17" href="assets/images/gallery/large/photo17.webp" data-n="17" data-s="3" data-ex="24mm eq. · f/1.8 · 1/12000 s · ISO 80" data-sc><img src="assets/images/gallery/thumbs/photo17.webp" width="720" height="540" alt="Sunset Over the River" decoding="async" loading="lazy" /><span class="exif"><span>24mm eq.</span><span>f/1.8</span><span>1/12000 s</span><span>ISO 80</span></span></a>
+        <a class="pf glass" id="photo18" href="assets/images/gallery/large/photo18.webp" data-n="18" data-s="3" data-ex="" data-sc><img src="assets/images/gallery/thumbs/photo18.webp" width="720" height="960" alt="Reaching for Seagulls" decoding="async" loading="lazy" /></a>
     </div>
+
+    <footer class="foot">
+      <span>© 2026 Haoran Xu · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+      <span>Say hello — <a class="seam" href="mailto:me@haoranxu.org">me@haoranxu.org</a></span>
+    </footer>
+  </main>
+
+  <!-- the viewer: arrows either side of the photo, close at the top right; swipe on a phone -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="fr">
+      <button class="side prev glass" id="lbp" aria-label="Previous photo">←</button>
+      <div class="block glass"><img id="lbimg" alt="" /></div>
+      <button class="side next glass" id="lbn" aria-label="Next photo">→</button>
+    </div>
+    <div class="bar"><div><b id="lbt"></b><br /><span id="lbs"></span></div><span id="lbe"></span></div>
+    <button class="x glass" id="lbx" aria-label="Close">✕</button>
   </div>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
-    <span id="lightbox-counter" class="lightbox-counter"></span>
-    <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
-    <button id="lightbox-prev"  class="lightbox-prev"  aria-label="Previous photo">‹</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-    <button id="lightbox-next"  class="lightbox-next"  aria-label="Next photo">›</button>
-  </div>
-
+  <script>window.SERIES = [{"title": "A Winter's Light", "meta": "Hefei · December 2023"}, {"title": "Hongcun", "meta": "Anhui · April 2024"}, {"title": "Along the Water", "meta": "2023 – 2024"}, {"title": "A New Chapter", "meta": "Vancouver · September 2026"}];</script>
   <script defer src="assets/js/main.js"></script>
-
-  <script>
-    window.addEventListener('load', () => {
-      const items = document.querySelectorAll('.shot');
-      const visible = [...items].filter(el => el.style.display !== 'none');
-      if (visible.length === 0) {
-        document.getElementById('gallery-empty').style.display = 'block';
-      }
-    });
-  </script>
-
+  <script defer src="assets/js/gallery.js"></script>
 </body>
 </html>

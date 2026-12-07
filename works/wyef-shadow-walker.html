@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WYEF · Shadow Walker — Works — Haoran Xu</title>
   <meta name="description" content="A business concept for a stealth-adventure game, designed and produced under competition pressure." />
@@ -10,105 +11,74 @@
   <meta property="og:title"       content="WYEF · Shadow Walker — Works — Haoran Xu" />
   <meta property="og:description" content="A business concept for a stealth-adventure game, designed and produced under competition pressure." />
   <meta property="og:image"       content="https://haoranxu.org/assets/images/og-portrait.jpg" />
-  <link rel="icon" type="image/png" href="../assets/images/icon.png" />
-  <link rel="apple-touch-icon" href="../assets/images/icon.png" />
-  <meta name="theme-color" content="#0A1C16" />
-  <meta name="color-scheme" content="dark" />
-  <!-- Self-hosted fonts (see style.css §0); preload the two used above the fold -->
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/images/icon-180.png" />
+  <meta name="theme-color" content="#FBFAF7" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-
 <body>
-
-  <div class="top-bar" aria-hidden="true"></div>
-
   <!-- build:nav — generated from _partials/nav.html by tools/build.mjs; edit that, not this -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DA"/><stop offset=".45" stop-color="#E3CB98"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#EFDDB4"/><stop offset=".5" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8955C"/><stop offset="1" stop-color="#7A5C31"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5C31" stop-opacity=".55"/><stop offset="1" stop-color="#7A5C31" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#E3CB98"/><stop offset="1" stop-color="#B8955C"/></radialGradient>
+  </defs></svg>
+  <header class="nav" id="nav">
     <a href="../" class="nav-logo">Haoran Xu</a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-wrapper">
-      <p class="nav-index" aria-hidden="true">Index</p>
-      <ul class="nav-links">
-        <li><a href="../"><span class="nav-label">Home</span><span class="nav-desc" aria-hidden="true">start here</span></a></li>
-        <li><a href="../gallery.html"><span class="nav-label">Gallery</span><span class="nav-desc" aria-hidden="true">photographs</span></a></li>
-        <li><a href="../works.html" class="active"><span class="nav-label">Works</span><span class="nav-desc" aria-hidden="true">research</span></a></li>
-        <li><a href="../notes.html"><span class="nav-label">Notes</span><span class="nav-desc" aria-hidden="true">writing</span></a></li>
-        <li><a href="../contact.html"><span class="nav-label">Contact</span><span class="nav-desc" aria-hidden="true">say hello</span></a></li>
-      </ul>
-      <div class="nav-foot">
-        <a class="mail" href="mailto:me@haoranxu.org">me@haoranxu.org</a>
-        <div class="row">
-          <a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+    <nav aria-label="Main"><ul class="nav-links"><li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="../">Home</a></li>
+      <li><a href="../gallery.html">Gallery</a></li>
+      <li><a href="../works.html" class="on" aria-current="page">Works</a></li>
+      <li><a href="../notes.html">Notes</a></li>
+      <li><a href="../contact.html">Contact</a></li></ul></nav>
+    <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
+  </header>
+  <div class="veil" id="veil">
+    <nav aria-label="Pages">
+      <a class="pg" href="../"><b>Home</b><small>start here</small></a>
+      <a class="pg" href="../gallery.html"><b>Gallery</b><small>photographs</small></a>
+      <a class="pg on" href="../works.html"><b>Works</b><small>research</small></a>
+      <a class="pg" href="../notes.html"><b>Notes</b><small>writing</small></a>
+      <a class="pg" href="../contact.html"><b>Contact</b><small>say hello</small></a>
+    </nav>
+    <span class="vk kit" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M62 36L71 14H101L110 36Z" fill="url(#body)"/><rect x="8" y="34" width="144" height="68" rx="16" fill="url(#body)"/><rect x="8" y="34" width="34" height="68" rx="16" fill="url(#deep)" opacity=".55"/><rect x="22" y="24" width="16" height="10" rx="4" fill="url(#deep)"/><circle cx="98" cy="68" r="28" fill="url(#deep)"/><circle cx="98" cy="68" r="21" fill="url(#glow)"/><circle cx="98" cy="68" r="9" fill="#9C7A45" opacity=".5"/></svg></span>
+    <p class="vfoot"><a href="mailto:me@haoranxu.org">me@haoranxu.org</a><a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
   <!-- /build:nav -->
 
-  <div class="page-wrapper">
-    <div class="page-content">
-
-      <a href="../works.html" class="back-link">← Works</a>
-
-      <div class="card project-card">
-
-        <!-- build:file-head — generated from WORKS in assets/js/data.js by tools/build.mjs -->
-        <div class="file-head"><span class="edge-k">File 02</span><span class="edge-k">Business · Design</span><span class="edge-k">2024</span></div>
-        <!-- /build:file-head -->
-        <h2>WYEF · Shadow Walker</h2>
-
-        <!-- Results at a glance — as stated in the last paragraph -->
-        <dl class="stat-strip stat-strip--words" aria-label="Results at a glance">
-          <div class="stat"><dt>Award</dt><dd>Best Narrative</dd></div>
-          <div class="stat"><dt>Global finish</dt><dd>Bronze</dd></div>
-          <div class="stat"><dt>Of 76 teams</dt><dd>Top 20</dd></div>
-        </dl>
-
-        <p>
-          WYEF is an international business simulation competition. Our brief was to design a
-          complete commercial proposal for a fictional game studio. From brief to submission,
-          the timeline was brutal.
-        </p>
-        <p>
-          My role covered the visual concept design for the entire project: the game's world,
-          its visual language, its brand identity. I also coordinated the art team's workflow.
-          With a deadline that left almost no room, the question was not just what to make, but
-          how to divide the work so that everyone could move fast without the quality falling
-          apart. We aligned on visual direction and style standards early, which meant the later
-          stages could actually run smoothly.
-        </p>
-        <p>
-          The biggest problem came in post-production. We recorded a human voiceover for the
-          pitch video, and hit a wall: severe background noise that conventional tools could not
-          fix. I made the call to drop the human voice entirely and use AI voiceover instead.
-          This was 2024, when these tools were still far from mature. The result was unexpectedly
-          professional. One judge described the video as fresh and noted that it communicated a
-          complex concept clearly within a tight runtime. I think part of that came from a voice
-          that did not sound like a typical student project.
-        </p>
-        <p>
-          We received the Best Narrative Award and finished Global Bronze, placing in the top
-          20 of 76 teams.
-        </p>
-
-
-        <!-- build:file-next — generated from WORKS in assets/js/data.js by tools/build.mjs -->
-        <div class="perf-rule" aria-hidden="true"></div>
-        <a class="next-file" href="kexue-island.html"><span class="edge-k">Next ▸ File 01 · 2023</span><b>A Winter's Light</b></a>
-        <!-- /build:file-next -->
+  <main class="wrap page">
+    <article class="work">
+      <aside class="rail glass" data-in>
+        <!-- build:work-head — generated from WORKS in assets/js/data.js by tools/build.mjs -->
+          <a class="back" href="../works.html">← Works</a>
+          <div class="cov"><svg viewBox="0 0 320 200" aria-hidden="true"><circle cx="92" cy="62" r="26" fill="url(#glow)"/><circle cx="92" cy="62" r="11" fill="#FFF3DA"/><polygon points="168,150 186,150 300,176 222,176" fill="url(#shade)"/><rect x="166" y="92" width="22" height="58" rx="5" fill="url(#body)"/><circle cx="177" cy="80" r="10" fill="url(#lit)"/><rect x="166" y="92" width="22" height="5" rx="2.5" fill="#FFF3DA" opacity=".85"/><ellipse cx="177" cy="151" rx="30" ry="4" fill="#7A5C31" opacity=".2"/></svg></div>
+          <span class="k"><b>Business · Design</b> · 2024</span>
+          <h1 class="disp">WYEF · Shadow Walker</h1>
+        <!-- /build:work-head -->
+          <dl><div><dt>Award</dt><dd>Best Narrative</dd></div><div><dt>Global finish</dt><dd>Bronze</dd></div><div><dt>Of 76 teams</dt><dd>Top 20</dd></div></dl>
+      </aside>
+      <div class="body" data-in style="--i:3">
+          <p>WYEF is an international business simulation competition. Our brief was to design a complete commercial proposal for a fictional game studio. From brief to submission, the timeline was brutal.</p>
+          <p>My role covered the visual concept design for the entire project: the game's world, its visual language, its brand identity. I also coordinated the art team's workflow. With a deadline that left almost no room, the question was not just what to make, but how to divide the work so that everyone could move fast without the quality falling apart. We aligned on visual direction and style standards early, which meant the later stages could actually run smoothly.</p>
+          <p>The biggest problem came in post-production. We recorded a human voiceover for the pitch video, and hit a wall: severe background noise that conventional tools could not fix. I made the call to drop the human voice entirely and use AI voiceover instead. This was 2024, when these tools were still far from mature. The result was unexpectedly professional. One judge described the video as fresh and noted that it communicated a complex concept clearly within a tight runtime. I think part of that came from a voice that did not sound like a typical student project.</p>
+          <p>We received the Best Narrative Award and finished Global Bronze, placing in the top 20 of 76 teams.</p>
+        <!-- build:work-next — generated from WORKS in assets/js/data.js by tools/build.mjs -->
+          <a class="nextw glass lift" href="kexue-island.html"><div><span class="k">Next ▸ <b>Photography</b> · 2023</span><h3><span class="seam">A Winter's Light</span></h3></div><div class="cov"><img src="../assets/images/kexue/kexue02.webp" alt="" loading="lazy" decoding="async" /></div></a>
+        <!-- /build:work-next -->
       </div>
+    </article>
 
-    </div>
-  </div>
+    <footer class="foot">
+      <span>© 2026 Haoran Xu · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+      <span>Say hello — <a class="seam" href="mailto:me@haoranxu.org">me@haoranxu.org</a></span>
+    </footer>
+  </main>
 
   <script defer src="../assets/js/main.js"></script>
 </body>

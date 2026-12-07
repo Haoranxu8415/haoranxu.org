@@ -1,33 +1,37 @@
 <!--
-  The navbar, once. tools/build.mjs copies it into every page, between the
+  The navbar and the phone menu, once. tools/build.mjs copies them into every page, between the
   build:nav markers (run: node tools/build.mjs). Placeholders:
     {home}       link to the home page  ('./', '../' or '/')
     {root}       prefix for other pages ('', '../' or '/')
-    {active:X}   becomes class="active" on the current section's link
+    {active:X}   becomes  class="on" aria-current="page"  on the current section's navbar link
+    {pg:X}       becomes  pg on  for the current section in the phone menu, pg otherwise
+  The hidden <svg> holds the gold gradients every piece of kit on the site is painted with.
 -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DA"/><stop offset=".45" stop-color="#E3CB98"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#EFDDB4"/><stop offset=".5" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8955C"/><stop offset="1" stop-color="#7A5C31"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5C31" stop-opacity=".55"/><stop offset="1" stop-color="#7A5C31" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#E3CB98"/><stop offset="1" stop-color="#B8955C"/></radialGradient>
+  </defs></svg>
+  <header class="nav" id="nav">
     <a href="{home}" class="nav-logo">Haoran Xu</a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-wrapper">
-      <p class="nav-index" aria-hidden="true">Index</p>
-      <ul class="nav-links">
-        <li><a href="{home}"{active:home}><span class="nav-label">Home</span><span class="nav-desc" aria-hidden="true">start here</span></a></li>
-        <li><a href="{root}gallery.html"{active:gallery}><span class="nav-label">Gallery</span><span class="nav-desc" aria-hidden="true">photographs</span></a></li>
-        <li><a href="{root}works.html"{active:works}><span class="nav-label">Works</span><span class="nav-desc" aria-hidden="true">research</span></a></li>
-        <li><a href="{root}notes.html"{active:notes}><span class="nav-label">Notes</span><span class="nav-desc" aria-hidden="true">writing</span></a></li>
-        <li><a href="{root}contact.html"{active:contact}><span class="nav-label">Contact</span><span class="nav-desc" aria-hidden="true">say hello</span></a></li>
-      </ul>
-      <div class="nav-foot">
-        <a class="mail" href="mailto:me@haoranxu.org">me@haoranxu.org</a>
-        <div class="row">
-          <a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+    <nav aria-label="Main"><ul class="nav-links"><li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="{home}"{active:home}>Home</a></li>
+      <li><a href="{root}gallery.html"{active:gallery}>Gallery</a></li>
+      <li><a href="{root}works.html"{active:works}>Works</a></li>
+      <li><a href="{root}notes.html"{active:notes}>Notes</a></li>
+      <li><a href="{root}contact.html"{active:contact}>Contact</a></li></ul></nav>
+    <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
+  </header>
+  <div class="veil" id="veil">
+    <nav aria-label="Pages">
+      <a class="{pg:home}" href="{home}"><b>Home</b><small>start here</small></a>
+      <a class="{pg:gallery}" href="{root}gallery.html"><b>Gallery</b><small>photographs</small></a>
+      <a class="{pg:works}" href="{root}works.html"><b>Works</b><small>research</small></a>
+      <a class="{pg:notes}" href="{root}notes.html"><b>Notes</b><small>writing</small></a>
+      <a class="{pg:contact}" href="{root}contact.html"><b>Contact</b><small>say hello</small></a>
+    </nav>
+    <span class="vk kit" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M62 36L71 14H101L110 36Z" fill="url(#body)"/><rect x="8" y="34" width="144" height="68" rx="16" fill="url(#body)"/><rect x="8" y="34" width="34" height="68" rx="16" fill="url(#deep)" opacity=".55"/><rect x="22" y="24" width="16" height="10" rx="4" fill="url(#deep)"/><circle cx="98" cy="68" r="28" fill="url(#deep)"/><circle cx="98" cy="68" r="21" fill="url(#glow)"/><circle cx="98" cy="68" r="9" fill="#9C7A45" opacity=".5"/></svg></span>
+    <p class="vfoot"><a href="mailto:me@haoranxu.org">me@haoranxu.org</a><a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a></p>
+  </div>

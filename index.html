@@ -2,9 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- Before first paint: the hero waits for home.js to lay it out (no flash of the unplaced layout),
-       and the small nav name starts hidden on home (main.js reveals it once the big name scrolls away) -->
-  <script>document.documentElement.classList.add('js', 'nav-home')</script>
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Haoran Xu | First-Year BCom at UBC Sauder</title>
   <meta name="description" content="First-year UBC Sauder student building at the intersection of Finance, Design, and Tech." />
@@ -14,79 +12,78 @@
   <meta property="og:title"       content="Haoran Xu | First-Year BCom at UBC Sauder" />
   <meta property="og:description" content="First-year UBC Sauder student building at the intersection of Finance, Design, and Tech." />
   <meta property="og:image"       content="https://haoranxu.org/assets/images/og-portrait.jpg" />
-  <link rel="icon" type="image/png" href="assets/images/icon.png" />
-  <link rel="apple-touch-icon" href="assets/images/icon.png" />
-  <meta name="theme-color" content="#0A1C16" />
-  <meta name="color-scheme" content="dark" />
-  <!-- Self-hosted fonts (see style.css §0); preload the three used above the fold -->
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/images/icon-180.png" />
+  <meta name="theme-color" content="#FBFAF7" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-
-<body class="page-home">
-
-  <div class="top-bar" aria-hidden="true"></div>
-
+<body class="home">
   <!-- build:nav — generated from _partials/nav.html by tools/build.mjs; edit that, not this -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DA"/><stop offset=".45" stop-color="#E3CB98"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#EFDDB4"/><stop offset=".5" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8955C"/><stop offset="1" stop-color="#7A5C31"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5C31" stop-opacity=".55"/><stop offset="1" stop-color="#7A5C31" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#E3CB98"/><stop offset="1" stop-color="#B8955C"/></radialGradient>
+  </defs></svg>
+  <header class="nav" id="nav">
     <a href="./" class="nav-logo">Haoran Xu</a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="nav-wrapper">
-      <p class="nav-index" aria-hidden="true">Index</p>
-      <ul class="nav-links">
-        <li><a href="./" class="active"><span class="nav-label">Home</span><span class="nav-desc" aria-hidden="true">start here</span></a></li>
-        <li><a href="gallery.html"><span class="nav-label">Gallery</span><span class="nav-desc" aria-hidden="true">photographs</span></a></li>
-        <li><a href="works.html"><span class="nav-label">Works</span><span class="nav-desc" aria-hidden="true">research</span></a></li>
-        <li><a href="notes.html"><span class="nav-label">Notes</span><span class="nav-desc" aria-hidden="true">writing</span></a></li>
-        <li><a href="contact.html"><span class="nav-label">Contact</span><span class="nav-desc" aria-hidden="true">say hello</span></a></li>
-      </ul>
-      <div class="nav-foot">
-        <a class="mail" href="mailto:me@haoranxu.org">me@haoranxu.org</a>
-        <div class="row">
-          <a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+    <nav aria-label="Main"><ul class="nav-links"><li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="./" class="on" aria-current="page">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="notes.html">Notes</a></li>
+      <li><a href="contact.html">Contact</a></li></ul></nav>
+    <button class="burger glass" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="veil"><i></i><i></i></button>
+  </header>
+  <div class="veil" id="veil">
+    <nav aria-label="Pages">
+      <a class="pg on" href="./"><b>Home</b><small>start here</small></a>
+      <a class="pg" href="gallery.html"><b>Gallery</b><small>photographs</small></a>
+      <a class="pg" href="works.html"><b>Works</b><small>research</small></a>
+      <a class="pg" href="notes.html"><b>Notes</b><small>writing</small></a>
+      <a class="pg" href="contact.html"><b>Contact</b><small>say hello</small></a>
+    </nav>
+    <span class="vk kit" aria-hidden="true"><svg viewBox="0 0 160 110"><path d="M62 36L71 14H101L110 36Z" fill="url(#body)"/><rect x="8" y="34" width="144" height="68" rx="16" fill="url(#body)"/><rect x="8" y="34" width="34" height="68" rx="16" fill="url(#deep)" opacity=".55"/><rect x="22" y="24" width="16" height="10" rx="4" fill="url(#deep)"/><circle cx="98" cy="68" r="28" fill="url(#deep)"/><circle cx="98" cy="68" r="21" fill="url(#glow)"/><circle cx="98" cy="68" r="9" fill="#9C7A45" opacity=".5"/></svg></span>
+    <p class="vfoot"><a href="mailto:me@haoranxu.org">me@haoranxu.org</a><a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
   <!-- /build:nav -->
 
-  <div class="h5-layout">
-    <section class="hero5" id="hero" aria-label="Introduction">
-      <div class="h-top"><p class="edge">ideas start as feelings</p><p class="edge" id="entry"></p></div>
-      <h1 class="h-name" id="name">Haoran<em>Xu</em></h1>
-
-      <div class="gear" id="gear" role="list" aria-label="In the bag"></div>
-
-      <figure class="h-self" id="self">
-        <span class="frame"><span class="pic"><img src="assets/images/portrait.webp" width="800" height="1200" alt="Portrait of Haoran Xu" fetchpriority="high" /><span class="stamp" id="stamp"></span></span>
-          <figcaption><span class="k">fig. 00</span><span class="w">the one behind the camera</span></figcaption></span>
-      </figure>
-
-      <div class="h-copy" id="copy">
-        <p class="hero-about">I start with the feeling I want to create, then figure out how to build it.
-          Business, technology, and photography are just the languages I happen to speak.</p>
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>First year @ UBC Sauder · BUCS · 2030</p>
-        <nav class="lt-3" aria-label="Latest" id="lt3"></nav>
+  <main>
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="pool" aria-hidden="true"></div>
+      <h1 style="display:contents">
+        <span class="lay nm nm-a disp" data-d="14">Haoran</span>
+        <span class="lay nm nm-b disp" data-d="14"><em>Xu</em></span>
+      </h1>
+      <!-- the kit around the edges: laid out by home.js (fewer on a phone) -->
+      <div class="lay kit-wrap kit" id="kit" data-d="-5" role="list" aria-label="In the bag"></div>
+      <figure class="lay print" data-d="-8"><div class="block glass"><img src="assets/images/portrait.webp" width="800" height="1200" alt="Portrait of Haoran Xu" fetchpriority="high" /></div></figure>
+      <div class="lay hcopy" data-d="4">
+        <p class="about">I start with the feeling I want to create, then figure out how to build it. Business, technology, and photography are just the languages I happen to speak.</p>
+        <p class="st"><span class="dot" aria-hidden="true"></span>First year @ UBC Sauder · BUCS · 2030</p>
+        <!-- the latest work and note, alternating: home.js, from data.js -->
+        <nav class="latest" id="latest" aria-label="Latest"></nav>
       </div>
     </section>
 
-    <section class="film" id="film" aria-label="Photographs — drifting strip, hover to stop">
-      <div class="track" id="track"></div>
-      <span class="film-edge" aria-hidden="true"></span>
-    </section>
-  </div>
+    <!-- three doors, each with a glimpse of what is inside: home.js, from data.js -->
+    <section class="wrap doors" id="doors" aria-label="Sections"></section>
+
+    <footer class="wrap hello"><div class="pool" aria-hidden="true"></div>
+      <h2 class="disp" data-sc>Say <em>hello.</em></h2>
+      <a class="mail" href="mailto:me@haoranxu.org"><span class="seam">me@haoranxu.org</span></a>
+      <p class="soc"><a href="https://www.linkedin.com/in/ryan-xu-7a6aba396/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haoranxu8415" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/xiayu8415" target="_blank" rel="noopener">X</a><a href="https://instagram.com/haoran8415" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="loc">Vancouver · © 2026 Haoran Xu</p>
+    </footer>
+  </main>
 
   <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/home.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/home.js"></script>
 </body>
 </html>

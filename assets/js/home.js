@@ -1,279 +1,132 @@
-/* home.js — Home: a photographer's field notes.
-   One print (the portrait) that "Haoran" and "Xu" cross with depth, the kit drawn in gold line
-   and scattered into the empty space around it, one alternating latest line, and a drifting film strip. */
+/**
+ * home.js — the home page: the kit around the print, the latest line, the three doors, the depth.
+ * Depends on: data.js (WORKS, POSTS, localDate, formatDate). Runs deferred, after main.js.
+ */
 (() => {
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pad = n => String(n).padStart(2, '0');
-// Phone toolbars change innerHeight while scrolling; size from the height at load so nothing reflows mid-scroll
-const SCREEN_H = innerHeight;
-  const now = new Date();
-  document.getElementById('stamp').textContent = `'${String(now.getFullYear()).slice(2)} ${pad(now.getMonth() + 1)} ${pad(now.getDate())}`;
-  document.getElementById('entry').textContent = 'Field notes · ' + now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const phone = () => innerWidth <= 760;
 
-  /* ── Latest work / note, one alternating line ── */
-  const work = [...WORKS].sort((a, b) => localDate(b.date) - localDate(a.date))[0];
-  const note = [...POSTS].sort((a, b) => localDate(b.date) - localDate(a.date))[0];
-  document.getElementById('lt3').innerHTML =
-    `<a href="${work.href}" class="on"><span class="lt-k">Now researching</span><span class="lt-t">${work.title} →</span></a>` +
-    `<a href="notes.html#${note.id}"><span class="lt-k">Lately writing</span><span class="lt-t">${note.title} →</span></a>`;
-  if (!REDUCED) {
-    // Alternates every 2.8 s — but holds still while the pointer is on it or it has keyboard focus,
-    // so the line you're about to click can't change under you; the full 2.8 s restarts after you leave.
-    const lt = document.getElementById('lt3'), items = [...lt.querySelectorAll('a')];
-    let i = 0, timer = 0, held = false;
-    const next = () => {
-      if (!document.hidden) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }
-      timer = setTimeout(next, 2800);
-    };
-    const hold = () => { held = true; clearTimeout(timer); };
-    const release = () => { if (!held) return; held = false; clearTimeout(timer); timer = setTimeout(next, 2800); };
-    lt.addEventListener('pointerenter', hold);
-    lt.addEventListener('pointerleave', () => { if (!lt.contains(document.activeElement)) release(); });
-    lt.addEventListener('focusin', hold);
-    lt.addEventListener('focusout', e => { if (!lt.contains(e.relatedTarget) && !lt.matches(':hover')) release(); });
-    timer = setTimeout(next, 2800);
-  }
-
-  const ridges = (x0, x1, y0, y1, step = 3) => { let s = ''; for (let x = x0; x <= x1; x += step) s += `M${x} ${y0}V${y1}`; return `<path class="d" d="${s}"/>`; };
+  /* ── The kit: nine pieces as solid gold blocks (painted with the gradients in the navbar partial) ── */
   const KIT = [
-    { span: 4, wide: true, name: '70–200mm', what: 'Telephoto zoom', vb: [220, 80], svg:
-      `<path d="M84 61V69H72V74H104V69H92V61"/>` +
-      `<rect x="8" y="27" width="7" height="26" rx="1"/><rect x="15" y="22" width="150" height="36" rx="3"/>` +
-      `<rect x="38" y="19.5" width="36" height="41" rx="2"/>${ridges(41, 71, 22, 58)}` +
-      `<rect x="82" y="19" width="10" height="42" rx="1.5"/>` +
-      `<rect x="112" y="19.5" width="28" height="41" rx="2"/>${ridges(115, 137, 22, 58, 2.5)}` +
-      `<path d="M165 18L210 11V69L165 62Z"/><path class="d" d="M204 12V68"/>` },
-    { span: 3, name: 'Sony α7R III', what: 'Full-frame mirrorless', vb: [160, 100], svg:
-      `<path d="M76 34L80 21H104L108 34"/>` +
-      `<rect x="26" y="30" width="11" height="4" rx="1"/><rect x="118" y="30" width="14" height="4" rx="1"/>` +
-      `<path d="M32 34H128Q140 34 140 46V78Q140 84 134 84H26Q16 84 16 74V46Q16 34 32 34Z"/>` +
-      `<path class="o" d="M42 36Q35 59 42 82"/>` +
-      `<circle cx="92" cy="60" r="20"/><circle class="d" cx="92" cy="60" r="15"/><circle class="d" cx="92" cy="60" r="8"/>` +
-      `<circle cx="51" cy="44" r="2.4"/><circle cx="119" cy="72" r="2"/>` },
-    { span: 3, name: 'Canon 5D Mark IV', what: 'Full-frame DSLR', vb: [160, 100], svg:
-      `<path d="M80 16V12H104V16"/><path d="M68 40L76 16H108L116 40"/>` +
-      `<rect x="20" y="35" width="15" height="5" rx="1"/>` +
-      `<path d="M26 40H134Q146 40 146 52V84Q146 92 138 92H22Q10 92 10 80V52Q10 40 26 40Z"/>` +
-      `<path class="o" d="M38 42Q30 66 38 90"/>` +
-      `<circle cx="92" cy="66" r="22"/><circle class="d" cx="92" cy="66" r="17"/>` +
-      `<path class="d" d="M80 58H104L100 76H84Z"/><circle cx="122" cy="80" r="2.2"/>` },
-    { span: 2, name: '50mm f/1.2', what: 'Fast prime', vb: [110, 80], svg:
-      `<rect x="6" y="26" width="7" height="28" rx="1"/><rect x="13" y="13" width="74" height="54" rx="4"/>` +
-      `<rect x="20" y="11" width="13" height="58" rx="1.5"/><path class="d" d="M23 11V8M27 11V8M31 11V8"/>` +
-      `<rect x="44" y="11" width="32" height="58" rx="2"/>${ridges(47, 73, 13, 67, 2.5)}` +
-      `<rect x="87" y="9" width="8" height="62" rx="1.5"/>` },
-    { span: 3, name: '24–105mm', what: 'Standard zoom', vb: [140, 80], svg:
-      `<rect x="6" y="27" width="7" height="26" rx="1"/><rect x="13" y="21" width="95" height="38" rx="3"/>` +
-      `<rect x="28" y="18.5" width="36" height="43" rx="2"/>${ridges(31, 61, 21, 59)}` +
-      `<rect x="76" y="19.5" width="20" height="41" rx="2"/>${ridges(79, 93, 22, 58, 2.5)}` +
-      `<rect x="108" y="18" width="12" height="44" rx="2"/><path class="d" d="M117 20V60"/>` },
-    { span: 2, name: 'iPhone 17 Pro Max', what: 'Always in the pocket', vb: [80, 150], svg:
-      `<rect x="10" y="4" width="60" height="142" rx="11"/>` +
-      `<rect x="13" y="8" width="54" height="36" rx="8"/>` +
-      `<circle cx="24" cy="18" r="6.5"/><circle class="d" cx="24" cy="18" r="3.2"/>` +
-      `<circle cx="24" cy="34" r="6.5"/><circle class="d" cx="24" cy="34" r="3.2"/>` +
-      `<circle cx="39" cy="26" r="6.5"/><circle class="d" cx="39" cy="26" r="3.2"/>` +
-      `<circle cx="56" cy="17" r="2.6"/><circle cx="56" cy="34" r="2.6"/>` +
-      `<circle class="d" cx="40" cy="92" r="17" stroke-dasharray="2 3"/>` },
-    { span: 2, name: 'DJI Pocket 4P', what: 'Pocket gimbal camera', vb: [70, 140], svg:
-      `<path class="o" d="M44 52V26Q44 16 34 16"/>` +
-      `<rect x="22" y="50" width="26" height="86" rx="9"/><rect x="26" y="58" width="18" height="26" rx="2"/>` +
-      `<circle cx="35" cy="100" r="3.2"/><circle cx="35" cy="112" r="2.4"/>` +
-      `<circle cx="31" cy="27" r="11"/><circle class="d" cx="31" cy="27" r="5.5"/><circle class="s" cx="31" cy="27" r="2"/>` },
-    { span: 2, name: 'DJI RS 3', what: 'Gimbal stabilizer', vb: [130, 150], svg:
-      `<path class="o" d="M104 63V76Q104 84 96 84H76"/><path class="o" d="M78 54H95"/>` +
-      `<rect x="12" y="45" width="22" height="20" rx="2"/><rect x="34" y="40" width="44" height="29" rx="3"/><rect x="48" y="34" width="14" height="6" rx="1"/>` +
-      `<circle cx="104" cy="54" r="9"/><circle class="d" cx="104" cy="54" r="4"/>` +
-      `<rect x="54" y="80" width="24" height="10" rx="3"/>` +
-      `<rect x="57" y="90" width="18" height="56" rx="6"/><rect x="60" y="97" width="12" height="10" rx="1.5"/><circle cx="66" cy="115" r="2"/>` },
-    { span: 3, name: 'DJI Avata', what: 'FPV drone', vb: [140, 120], svg:
-      [[36, 36], [104, 36], [36, 88], [104, 88]].map(([cx, cy]) =>
-        `<circle cx="${cx}" cy="${cy}" r="24"/><circle class="d" cx="${cx}" cy="${cy}" r="20"/>` +
-        `<path class="d" d="M${cx - 17} ${cy - 5}L${cx + 17} ${cy + 5}"/><circle cx="${cx}" cy="${cy}" r="3"/>`).join('') +
-      `<rect x="50" y="26" width="40" height="70" rx="14"/><path class="d" d="M56 70H84M56 76H84M56 82H84"/>` +
-      `<rect x="60" y="14" width="20" height="15" rx="4"/><circle cx="70" cy="21" r="4"/>` },
+    { name: 'Sony α7R III', what: 'full-frame', vb: [160, 110], svg:
+      `<path d="M62 36L71 14H101L110 36Z" fill="url(#body)"/>` +
+      `<rect x="8" y="34" width="144" height="68" rx="16" fill="url(#body)"/>` +
+      `<rect x="8" y="34" width="34" height="68" rx="16" fill="url(#deep)" opacity=".55"/>` +
+      `<rect x="22" y="24" width="16" height="10" rx="4" fill="url(#deep)"/>` +
+      `<circle cx="98" cy="68" r="28" fill="url(#deep)"/><circle cx="98" cy="68" r="21" fill="url(#glow)"/><circle cx="98" cy="68" r="9" fill="#9C7A45" opacity=".5"/>` },
+    { name: 'Canon 5D Mark IV', what: 'full-frame DSLR', vb: [170, 124], svg:
+      `<path d="M62 44L76 10H114L128 44Z" fill="url(#body)"/>` +
+      `<rect x="6" y="42" width="158" height="76" rx="18" fill="url(#body)"/>` +
+      `<rect x="6" y="42" width="38" height="76" rx="18" fill="url(#deep)" opacity=".55"/>` +
+      `<circle cx="100" cy="80" r="32" fill="url(#deep)"/><circle cx="100" cy="80" r="24" fill="url(#glow)"/><circle cx="100" cy="80" r="11" fill="#9C7A45" opacity=".5"/>` },
+    { name: '70–200mm', what: 'telephoto', vb: [240, 80], svg:
+      `<rect x="2" y="27" width="12" height="26" rx="4" fill="url(#deep)"/>` +
+      `<rect x="12" y="18" width="176" height="44" rx="22" fill="url(#body)"/>` +
+      `<rect x="44" y="14" width="44" height="52" rx="12" fill="url(#deep)"/>` +
+      `<rect x="100" y="12" width="14" height="56" rx="7" fill="url(#lit)"/>` +
+      `<rect x="128" y="15" width="34" height="50" rx="12" fill="url(#deep)"/>` +
+      `<path d="M182 16Q182 12 186 11L230 6Q236 6 236 12V68Q236 74 230 74L186 69Q182 68 182 64Z" fill="url(#lit)"/>` },
+    { name: '24–105mm', what: 'standard zoom', vb: [164, 84], svg:
+      `<rect x="2" y="29" width="12" height="26" rx="4" fill="url(#deep)"/>` +
+      `<rect x="12" y="18" width="124" height="48" rx="24" fill="url(#body)"/>` +
+      `<rect x="32" y="14" width="40" height="56" rx="12" fill="url(#deep)"/>` +
+      `<rect x="84" y="16" width="24" height="52" rx="10" fill="url(#deep)" opacity=".8"/>` +
+      `<rect x="130" y="12" width="28" height="60" rx="12" fill="url(#lit)"/>` },
+    { name: '50mm f/1.2', what: 'fast prime', vb: [130, 100], svg:
+      `<rect x="2" y="34" width="10" height="32" rx="4" fill="url(#deep)"/>` +
+      `<rect x="10" y="16" width="88" height="68" rx="22" fill="url(#body)"/>` +
+      `<rect x="40" y="12" width="36" height="76" rx="12" fill="url(#deep)"/>` +
+      `<rect x="92" y="8" width="30" height="84" rx="14" fill="url(#lit)"/>` },
+    { name: 'iPhone 17 Pro Max', what: 'always there', vb: [86, 164], svg:
+      `<rect x="6" y="4" width="74" height="156" rx="20" fill="url(#body)"/>` +
+      `<rect x="12" y="10" width="62" height="52" rx="14" fill="url(#deep)"/>` +
+      `<circle cx="28" cy="24" r="10" fill="url(#glow)"/><circle cx="28" cy="48" r="10" fill="url(#glow)"/><circle cx="52" cy="36" r="10" fill="url(#glow)"/>` +
+      `<circle cx="64" cy="20" r="3.5" fill="#FFF3DA"/>` },
+    { name: 'DJI Pocket 4P', what: 'pocket gimbal', vb: [72, 164], svg:
+      `<rect x="20" y="62" width="32" height="98" rx="16" fill="url(#body)"/>` +
+      `<rect x="30" y="44" width="12" height="24" rx="5" fill="url(#deep)"/>` +
+      `<circle cx="36" cy="32" r="24" fill="url(#deep)"/><circle cx="36" cy="32" r="16" fill="url(#glow)"/><circle cx="36" cy="32" r="6" fill="#9C7A45" opacity=".5"/>` +
+      `<rect x="28" y="82" width="16" height="22" rx="5" fill="url(#lit)" opacity=".8"/>` },
+    { name: 'DJI RS 3', what: 'stabilizer', vb: [150, 172], svg:
+      `<rect x="62" y="98" width="28" height="70" rx="14" fill="url(#body)"/>` +
+      `<rect x="50" y="86" width="52" height="16" rx="8" fill="url(#deep)"/>` +
+      `<rect x="108" y="28" width="16" height="66" rx="8" fill="url(#body)"/>` +
+      `<rect x="24" y="74" width="100" height="14" rx="7" fill="url(#body)"/>` +
+      `<circle cx="116" cy="28" r="16" fill="url(#glow)"/>` +
+      `<rect x="18" y="34" width="72" height="40" rx="11" fill="url(#deep)"/><circle cx="66" cy="54" r="13" fill="url(#glow)"/>` },
+    { name: 'DJI Avata', what: 'FPV drone', vb: [150, 132], svg:
+        [[36, 36], [114, 36], [36, 96], [114, 96]].map(([x, y]) =>
+          `<circle cx="${x}" cy="${y}" r="30" fill="url(#body)"/><circle cx="${x}" cy="${y}" r="22" fill="url(#glow)" opacity=".85"/><circle cx="${x}" cy="${y}" r="4" fill="#9C7A45"/>`).join('') +
+      `<rect x="52" y="22" width="46" height="88" rx="22" fill="url(#deep)"/><circle cx="75" cy="30" r="9" fill="url(#glow)"/>` },
   ];
-  // a slight, fixed tilt for each piece, as if set down by hand
-  const TILT = [-9, 4, -3, 7, -6, 5, -4, 8, -2];
-  const gear = document.getElementById('gear');
-  gear.innerHTML = KIT.map((k, i) =>
-    `<div class="g" role="listitem" aria-label="${k.name}"><svg viewBox="0 0 ${k.vb[0]} ${k.vb[1]}" aria-hidden="true">${k.svg}</svg>` +
-    `<span class="lbl"><b>${k.name}</b></span></div>`).join('');
-  const G = [...gear.children];
-  // on a phone only a few fit: the α7R III, the iPhone and the 24–105 took the gallery; the 50mm or the Pocket when one doesn't fit
-  const MOBILE_KIT = [1, 5, 4, 3, 6];
+  const kitSVG = k => `<svg viewBox="0 0 ${k.vb[0]} ${k.vb[1]}" aria-hidden="true">${k.svg}</svg>`;
 
-  /* ── Layout ── */
-  const hero = document.getElementById('hero'), name = document.getElementById('name'), em = name.querySelector('em');
-  const self = document.getElementById('self'), copy = document.getElementById('copy'), top_ = document.querySelector('.h-top');
-  const rangeRect = node => { const r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect(); };
+  // around the edges, as a share of the hero; fewer on a phone, beside the print
+  //   [kit, left %, top %, width (vw), tilt]
+  const DESK = [[0, 5, 9.5, 8.5, -7], [8, 80, 15, 9, 6], [2, 71, 70, 15, -3], [5, 11, 55, 4.6, 7], [4, 19, 70, 9, -4], [6, 89, 44, 3.8, 5]];
+  const PHONE = [[0, 1, 41, 21, -7], [5, 84, 23, 10, 8], [6, 7, 25, 7, -5]];
+  const kit = document.getElementById('kit');
+  function layKit() {
+    const set = phone() ? PHONE : DESK;
+    kit.innerHTML = set.map(([i, l, t, w, r], n) =>
+      `<div class="g glass" role="listitem" aria-label="${KIT[i].name}" style="--i:${n};left:${l}%;top:${t}%;` +
+      `width:${phone() ? w + 'vw' : `clamp(${w * 9}px, ${w}vw, ${w * 15}px)`};transform:rotate(${r}deg)">` +
+      `${kitSVG(KIT[i])}<span class="nmk">${KIT[i].name}</span></div>`).join('');
+  }
+  layKit();
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW && phone() !== (lastW <= 760)) layKit(); lastW = innerWidth; });
 
-  // scatter: biggest pieces first, each into the free spot closest to the print
-  function scatter(blocked, box, k, cx, cy, only, lab = 22) {
-    const placed = [], GAP = 16 * k + 10, STEP = 8; let missed = 0;
-    G.forEach((el, i) => { if (only && !only.includes(i)) el.style.display = 'none'; });
-    const hit = (a, b, m) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
-    const order = (only || KIT.map((it, i) => i)).slice().sort((a, b) => KIT[b].vb[0] * KIT[b].vb[1] - KIT[a].vb[0] * KIT[a].vb[1]);
-    for (const i of order) {
-      const w = KIT[i].vb[0] * k, h = KIT[i].vb[1] * k;          // lab: room for the name under it
-      let best = null, bestS = Infinity;
-      for (let y = box.y; y + h + lab <= box.y + box.h; y += STEP)
-        for (let x = box.x; x + w <= box.x + box.w; x += STEP) {
-          const r = { x, y, w, h: h + lab };
-          if (blocked.some(b => hit(r, b, 18)) || placed.some(p => hit(r, p, GAP))) continue;
-          // near the print, with a little fixed noise so the pieces don't line up in rows
-          const n = Math.sin(x * 12.9898 + y * 78.233 + i * 37.719) * 43758.5453;
-          const s = Math.hypot(x + w / 2 - cx, (y + h / 2 - cy) * 1.25) + (n - Math.floor(n)) * 90;
-          if (s < bestS) { bestS = s; best = r; }
-        }
-      const el = G[i];
-      if (!best) { el.style.display = 'none'; missed++; continue; }
-      placed.push(best);
-      Object.assign(el.style, { display: '', width: w + 'px', height: h + 'px',
-        transform: `translate(${best.x}px, ${best.y}px) rotate(${TILT[i]}deg)` });
-    }
-    return missed;
+  /* ── The latest line: what I am researching, what I last wrote; alternating, still under the pointer ── */
+  const byDate = (a, b) => localDate(b.date) - localDate(a.date);
+  const works = [...WORKS].sort(byDate), posts = [...POSTS].sort(byDate);
+  const lt = document.getElementById('latest');
+  lt.innerHTML =
+    `<a href="${works[0].href}" class="on"><span class="lk">Now researching</span><span class="seam">${works[0].title}</span></a>` +
+    `<a href="notes.html#${posts[0].id}"><span class="lk">Lately writing</span><span class="seam">${posts[0].title}</span></a>`;
+  const items = [...lt.children];
+  // only the visible one can be tabbed to
+  const sync = () => items.forEach(a => a.tabIndex = a.classList.contains('on') ? 0 : -1);
+  sync();
+  if (!REDUCED) {
+    let i = 0, timer = 0;
+    const next = () => {
+      if (!document.hidden) { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); sync(); }
+      timer = setTimeout(next, 3200);
+    };
+    const hold = () => clearTimeout(timer);
+    const go = () => { clearTimeout(timer); timer = setTimeout(next, 3200); };
+    lt.addEventListener('pointerenter', hold); lt.addEventListener('pointerleave', go);
+    lt.addEventListener('focusin', hold); lt.addEventListener('focusout', go);
+    timer = setTimeout(next, 3200);
   }
 
-  function layout() {
-    for (const el of [self, copy]) el.removeAttribute('style');
-    name.style.transform = ''; self.style.transform = ''; gear.style.transform = '';
-    name.style.fontSize = '120px'; em.style.paddingLeft = '';
-    const wordW = rangeRect(name.firstChild).width, xuW = rangeRect(em).width;
-    const hs = getComputedStyle(hero), padL = parseFloat(hs.paddingLeft), padB = parseFloat(hs.paddingBottom);
-    const W = hero.clientWidth, L = padL, R = W - padL, hr = hero.getBoundingClientRect();
-    const toHero = r => ({ x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height });
+  /* ── Three doors: a glimpse of each section ── */
+  const mini = n => `assets/images/gallery/mini/photo${n}.webp`;
+  const when = iso => localDate(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const w = works[0], p = posts;
+  document.getElementById('doors').innerHTML =
+    `<a class="door glass lift" data-sc href="gallery.html"><p class="dk"><span>Photographs</span><span>4 series · 18 photographs</span></p><h2>Gallery</h2>` +
+      `<div class="peek mosaic"><img src="${mini(6)}" alt="" loading="lazy"><img src="${mini(17)}" alt="" loading="lazy"><img src="${mini(13)}" alt="" loading="lazy"></div>` +
+      `<p class="go"><span class="seam">Open the gallery</span> →</p></a>` +
+    `<a class="door glass lift" data-sc href="works.html"><p class="dk"><span>Research</span><span>${works.length} works</span></p><h2>Works</h2>` +
+      `<div class="peek"><p class="muted">Latest · ${w.tag}</p><p class="t"><span class="seam">${w.title}</span></p>` +
+      (w.stats ? `<div class="stats">${w.stats.slice(0, 3).map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : '') +
+      `<p class="go">All works →</p></div></a>` +
+    `<a class="door glass lift" data-sc href="notes.html"><p class="dk"><span>Writing</span><span>${p.length} notes</span></p><h2>Notes</h2>` +
+      `<div class="peek"><p class="muted">${when(p[0].date)}</p><p class="t"><span class="seam">${p[0].title}</span></p>` +
+      `<p class="x">${p[1].title} · ${p[2].title}</p><p class="go">All notes →</p></div></a>`;
+  window.revealIn?.(document.getElementById('doors'));
 
-    if (innerWidth <= 900) {
-      const fs = Math.min(120 * (W - 2 * padL) * .97 / wordW, SCREEN_H * .42 / 1.72);
-      name.style.fontSize = Math.max(56, fs) + 'px';
-      // print under the name, right of centre; a few pieces of kit in the space left of it; copy right below
-      const sw = Math.min(W * .56, 300), nb = name.offsetTop + name.offsetHeight;
-      self.style.setProperty('--cap', Math.max(11, sw * .045) + 'px');
-      Object.assign(self.style, { width: sw + 'px', left: (R - sw - W * .04) + 'px', top: (nb - fs * .35) + 'px' });
-      const sh = self.offsetHeight, st = parseFloat(self.style.top), sl = parseFloat(self.style.left);
-      // glyph boxes, not line boxes, so the pieces can sit close under "Xu"
-      const xr = toHero(rangeRect(em));
-      const blk = [toHero(rangeRect(name.firstChild)), { x: xr.x, y: xr.y + xr.h * .12, w: xr.w, h: xr.h * .72 }, toHero(self.getBoundingClientRect())];
-      // the column beside the print, under "Xu": three pieces (four on a tablet), in MOBILE_KIT order, skipping any that don't fit
-      const box = { x: L - 6, y: xr.y, w: sl - L - 4, h: st + sh - xr.y };
-      const fit = only => { for (let k = Math.min(.8, W / 780); k >= .34; k -= .02) if (!scatter(blk, box, k, box.x + box.w / 2, box.y + box.h / 2, only, 8)) return k; return 0; };
-      const pick = [];
-      for (const i of MOBILE_KIT) if (pick.length < (W < 600 ? 3 : 4) && fit([...pick, i])) pick.push(i);
-      if (!pick.length || !fit(pick)) G.forEach(g => { g.style.display = 'none'; });
-      copy.style.marginTop = (st + sh - nb + 28) + 'px';
-      G.forEach(g => g.classList.add('in'));
-      return;
-    }
-
-    const T = top_.offsetTop + top_.offsetHeight + 8, B = hero.clientHeight - padB, rowH = B - T;
-    const ph = rowH * .9, sw = ph / 1.36;                                 // the print: ~90% of the row tall
-    self.style.setProperty('--cap', Math.max(12, sw * .042) + 'px');
-    // name size: limited by height (stays above the copy) and by width (print + some desk to its right)
-    const fsW = 120 * (R - W * .2 - sw * .75 - L) / wordW;
-    let fs = fsW, xuL = 0, pl = 0;
-    for (let i = 0; i < 6; i++) {
-      pl = L + wordW * fs / 120 - sw * .24;                               // "…an" runs ~quarter into the print
-      xuL = pl + sw * .3 - xuW * fs / 120;                                 // "Xu" ends ~30% into the print
-      copy.style.maxWidth = Math.max(300, Math.min(520, xuL - L - 36)) + 'px';
-      fs = Math.min(fsW, (rowH - copy.offsetHeight - 18) / .98, rowH / 1.9);
-    }
-    pl = L + wordW * fs / 120 - sw * .24; xuL = pl + sw * .3 - xuW * fs / 120;
-    name.style.fontSize = fs + 'px';
-    em.style.paddingLeft = Math.max(0, xuL - L) + 'px';
-    copy.style.maxWidth = Math.max(300, Math.min(520, xuL - L - 36)) + 'px';
-    self.style.width = sw + 'px';
-    let st = T + fs * .22; const sh = self.offsetHeight;
-    if (st + sh > B) st = B - sh;
-    Object.assign(self.style, { left: pl + 'px', top: st + 'px' });
-
-    // the desk: everything the text and print don't use
-    const k = Math.max(.5, Math.min(.85, rowH / 640));
-    // glyph boxes, not line boxes: cap height of "Haoran", x-height-ish body of "Xu"
-    const nr = name.getBoundingClientRect(), er = em.getBoundingClientRect();
-    const blocked = [{ x: L, y: nr.top - hr.top + fs * .05, w: wordW * fs / 120, h: fs * .78 },
-      { x: xuL, y: er.top - hr.top + fs * .02, w: xuW * fs / 120 + fs * .05, h: fs * .8 },
-      (r => ({ x: r.x, y: r.y - 20, w: r.w + 60, h: r.h + 20 }))(toHero(copy.getBoundingClientRect())),
-      toHero(self.getBoundingClientRect()), toHero(top_.getBoundingClientRect())];
-    // very wide screens (≥1800): keep the kit together around the print, nothing stranded left of "Xu"
-    const deskX = innerWidth >= 1800 ? pl - sw * .35 : L;
-    for (let kk = k; scatter(blocked, { x: deskX, y: T - 4, w: R - deskX, h: B - T + 4 }, kk, pl + sw / 2, st + sh / 2) && kk > .4; kk -= .05);   // everything must fit
-    G.forEach((g, i) => setTimeout(() => g.classList.add('in'), REDUCED ? 0 : 120 + i * 70));
-  }
-
-  /* ── Depth: name, print and desk drift apart with the pointer (desktop) ── */
-  if (!REDUCED && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  /* ── Depth: the name, the print, the kit and the words drift apart with the pointer ── */
+  const hero = document.getElementById('hero');
+  const layers = [...hero.querySelectorAll('[data-d]')];
+  if (FINE && !REDUCED) {
     hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      name.style.transform = `translate3d(${x * 14}px, ${y * 8}px, 0)`;
-      self.style.transform = `translate3d(${x * -6}px, ${y * -4}px, 0) rotateY(${x * 2}deg) rotateX(${y * -1.5}deg)`;
-      gear.style.transform = `translate3d(${x * -3}px, ${y * -2}px, 0)`;
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      layers.forEach(el => { const d = +el.dataset.d; el.style.transform = `translate3d(${x * d * 2}px, ${y * d * 1.2}px, 0)`; });
     });
-    hero.addEventListener('pointerleave', () => { name.style.transform = ''; self.style.transform = ''; gear.style.transform = ''; });
+    hero.addEventListener('pointerleave', () => layers.forEach(el => (el.style.transform = '')));
   }
-
-  /* ── Film: endless slow drift; eases to a stop on hover ── */
-  const P = [[6,'Bamboo Strips in the Rain',720,481],[2,'Trees and Roadmark',720,1077],[8,'Hongcun Village',720,480],[17,'Sunset Over the River',720,540],
-    [3,'Maple Leaves',720,1077],[13,'Seagull in the Sky',720,480],[5,'Splitting Bamboo',720,1077],[9,'Stone in the River',720,480],
-    [14,'Fireworks',720,480],[15,'Abstract Leaves',720,1077],[1,'Lamp by the Riverside',720,480],[18,'Reaching for Seagulls',720,960],
-    [11,'Baking Tea',720,481],[12,"Suzhou's Sunset",720,481],[7,'Painting with a Brush',720,481],[10,'Holding Tea',720,481]];
-  // A DX-style barcode for the bottom edge, different for every frame (bits from the frame number)
-  const dx = n => {
-    const bits = ((n * 2654435761) >>> 0).toString(2).padStart(32, '0').slice(3, 17);
-    return `<svg class="dx" viewBox="0 0 28 4" preserveAspectRatio="none" aria-hidden="true">${
-      [...bits].map((b, k) => (b === '1' ? `<rect x="${k * 2}" width="1.2" height="4"/>` : '')).join('')}</svg>`;
-  };
-  // Each frame carries its edge print: film name above, frame numbers + barcode below (title on hover).
-  // A click opens that photo in the gallery (gallery.html#photoN).
-  const set = (rep) => P.map(([n, t, w, h], i) => `<a href="gallery.html#photo${n}" aria-label="${t}"${rep ? ' aria-hidden="true" tabindex="-1"' : ''}>` +
-    `<img src="assets/images/gallery/mini/photo${n}.webp" style="aspect-ratio:${w}/${h}" alt="${rep ? '' : t}" draggable="false" decoding="async">` +
-    `<span class="rb rb-top" aria-hidden="true">HX 400<i>${i % 4 === 0 ? '◆' : ''}</i></span>` +
-    `<span class="rb rb-bot" aria-hidden="true"><b>▸ ${pad(i + 1)}</b>${dx(i + 1)}<b>${pad(i + 1)}A</b></span>` +
-    `<span class="ttl">${t}</span></a>`).join('');
-  const track = document.getElementById('track'), film = document.getElementById('film');
-  track.innerHTML = set(false) + set(true);
-  let x = 0, v = 0, target = REDUCED ? 0 : 1, last = performance.now(), loopW = 0, dragging = false, dragX = 0, dragStart = 0;
-  const SPEED = 22;
-  const measureLoop = () => { loopW = track.scrollWidth / 2; };
-  function frame(now) {
-    const dt = Math.min(64, now - last) / 1000; last = now;
-    v += (target - v) * Math.min(1, dt * 3.2);
-    if (!dragging) x -= v * SPEED * dt;
-    if (loopW) { if (x <= -loopW) x += loopW; if (x > 0) x -= loopW; }
-    track.style.transform = `translate3d(${x}px,0,0)`;
-    running = onScreen && !document.hidden;
-    if (running) requestAnimationFrame(frame);
-  }
-  // Only run while the strip is on screen and the page is visible (it costs every frame otherwise)
-  let running = false, onScreen = true;
-  const resume = () => {
-    if (!running && onScreen && !document.hidden) { running = true; requestAnimationFrame(t => { last = t; frame(t); }); }
-  };
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; resume(); }).observe(film);
-  document.addEventListener('visibilitychange', resume);
-  film.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') target = 0; });
-  film.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !REDUCED) target = 1; dragging = false; film.classList.remove('dragging'); });
-  film.addEventListener('pointerdown', e => { dragging = true; dragStart = e.clientX; dragX = x; target = 0; film.classList.add('dragging'); film.setPointerCapture(e.pointerId); });
-  film.addEventListener('pointermove', e => { if (dragging) x = dragX + (e.clientX - dragStart); });
-  const endDrag = e => { if (!dragging) return; dragging = false; film.classList.remove('dragging');
-    if (Math.abs(e.clientX - dragStart) > 5) film.addEventListener('click', ev => ev.preventDefault(), { once: true, capture: true });
-    if (e.pointerType !== 'mouse' && !REDUCED) setTimeout(() => { target = 1; }, 1200); };
-  film.addEventListener('pointerup', endDrag); film.addEventListener('pointercancel', endDrag);
-
-  function relayout() { layout(); measureLoop(); }
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]).then(() => {
-    relayout();
-    document.querySelector('.h5-layout').classList.add('ready');   // laid out: fade the hero in (style.css §6)
-    resume();
-  });
-  // Re-lay out only when the width changes — not when a phone's toolbar slides in or out mid-scroll
-  let rt, lastW = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === lastW) return;
-    lastW = innerWidth;
-    clearTimeout(rt); rt = setTimeout(relayout, 120);
-  });
-  [...track.querySelectorAll('img')].forEach(im => im.addEventListener('load', measureLoop, { once: true }));
-
 })();

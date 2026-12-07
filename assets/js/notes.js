@@ -1,200 +1,133 @@
 /**
- * notes.js — renders Notes page from POSTS data
- * Depends on: data.js (POSTS global), marked.js (deferred in <head>, runs before this)
+ * notes.js — the Notes page: an index of titles; a note rises as a frosted glass sheet.
+ * Depends on: data.js (POSTS, localDate, formatDate), marked.js (deferred in <head>, runs first).
  *
- * To add a new note:
- *   1. Drop a .md file in /posts/
- *   2. Add one entry to POSTS in data.js
- *   → Timeline, entries, and the home "Lately writing" line all update automatically.
+ * To add a note: drop a .md file in /posts/ and add one entry to POSTS in data.js —
+ * the index, the count and the home page's "Lately writing" line all follow.
+ *
+ * notes.html#post-N opens that note (the home page links there). The note bodies load from
+ * /posts/, which robots.txt keeps out of search on purpose.
  */
-
-function stripFrontmatter(text) {
-  return text
-    .replace(/^title:.*$/gim, '')
-    .replace(/^date:.*$/gim,  '')
-    .replace(/^tags:.*$/gim,  '')
-    .trim();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
   if (typeof POSTS === 'undefined') return;
+  const P = [...POSTS].sort((a, b) => localDate(b.date) - localDate(a.date));
+  const list = document.getElementById('list');
+  const sheet = document.getElementById('sheet');
+  const pg = document.getElementById('pg');
+  const bg = sheet.querySelector('.bg');
 
-  // Newest first
-  const sorted = [...POSTS].sort((a, b) => localDate(b.date) - localDate(a.date));
+  // A line of the old front-matter style, if a file still carries one
+  const strip = md => md.replace(/^(title|date|tags):.*$/gim, '').trim();
+  const words = md => md.replace(/[#*`[\]()>_~-]/g, '').split(/\s+/).filter(Boolean).length;
+  // The first paragraph that isn't a heading: the line under the title in the index
+  const leadOf = md => (md.split(/\n\s*\n/).find(s => s.trim() && !/^\s*[#>]/.test(s)) || '').replace(/[*_`]/g, '').trim();
 
-  // "06 entries · 2024 – 2026" beside the title
-  const count = document.getElementById('notes-count');
-  if (count) {
-    const ys = sorted.map(p => p.date.slice(0, 4));
-    count.textContent = `${String(sorted.length).padStart(2, '0')} entries · ${ys[ys.length - 1]} – ${ys[0]}`;
+  const ys = P.map(p => p.date.slice(0, 4));
+  document.getElementById('count').textContent =
+    `${P.length} notes, ${ys.at(-1)} – ${ys[0]}. Things I thought about long enough to write down.`;
+
+  // The index first, from data.js alone; each line's opening sentence and length fill in as the files arrive
+  list.innerHTML = P.map((p, i) =>
+    `<a href="#${p.id}" data-i="${i}" data-sc><time class="d" datetime="${p.date}">${formatDate(p.date)}</time>` +
+    `<div><h2>${p.title}</h2><p></p></div><span class="t"></span></a>`).join('');
+  window.revealIn?.(list);
+  const rows = [...list.children];
+
+  const texts = P.map((p, i) => fetch(p.file)
+    .then(r => { if (!r.ok) throw new Error(`${r.status} — ${p.file}`); return r.text(); })
+    .then(md => {
+      md = strip(md);
+      p.md = md;
+      p.mins = Math.max(1, Math.ceil(words(md) / 200));
+      rows[i].querySelector('p').textContent = leadOf(md);
+      rows[i].querySelector('.t').textContent = `${p.mins} min read`;
+      return md;
+    }));
+
+  /* ── The sheet ── */
+  let current = -1, opener = null;
+  const meta = p => `<span class="k">${formatDate(p.date)} · <b>${p.tags}</b>${p.mins ? ` · ${p.mins} min` : ''}</span>`;
+  async function openSheet(i, fromList = true) {
+    const p = P[i], earlier = P[i + 1], later = P[i - 1];
+    current = i;
+    if (fromList) opener = rows[i];
+    let body;
+    try { body = marked.parse(await texts[i]); }
+    catch (err) { body = `<p>Could not load this note. (${err.message})</p>`; }
+    if (current !== i) return;
+    pg.innerHTML =
+      `<span class="grab" aria-hidden="true"></span><button class="x glass" aria-label="Close">✕</button>` +
+      `${meta(p)}<h2 id="sheet-t">${p.title}</h2><div class="prose">${body}</div>` +
+      `<p class="end">${formatDate(p.date)}</p>` +
+      `<div class="nx">` +
+        (earlier ? `<button data-i="${i + 1}"><span class="k">← Earlier</span><br><span class="seam">${earlier.title}</span></button>` : '<span></span>') +
+        (later ? `<button class="later" data-i="${i - 1}"><span class="k">Later →</span><br><span class="seam">${later.title}</span></button>` : '') +
+      `</div>`;
+    pg.querySelectorAll('.prose a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    pg.scrollTop = 0;
+    sheet.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    history.replaceState(null, '', '#' + p.id);
+    pg.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheet.classList.contains('open')) return;
+    sheet.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    history.replaceState(null, '', location.pathname + location.search);
+    (rows[current] || opener)?.focus({ preventScroll: true });
+    current = -1;
   }
 
-  /* ── Timeline sidebar ────────────────────────────────── */
-  const timeline = document.querySelector('.timeline-col');
-  if (timeline) {
-    timeline.innerHTML = '';
-
-    // Group entries by year
-    const years = [...new Set(sorted.map(p => localDate(p.date).getFullYear()))];
-    years.forEach(year => {
-      const yEl = document.createElement('p');
-      yEl.className   = 'timeline-year';
-      yEl.textContent = year;
-      timeline.appendChild(yEl);
-
-      sorted
-        .filter(p => localDate(p.date).getFullYear() === year)
-        .forEach(p => {
-          const label = localDate(p.date).toLocaleDateString('en-US', {
-            month: 'short', day: 'numeric',
-          });
-          const a = document.createElement('a');
-          a.className = 'timeline-entry';
-          a.href      = `#${p.id}`;
-          a.innerHTML = `<span class="timeline-dot"></span>${label}`;
-          a.addEventListener('click', e => {
-            e.preventDefault();
-            const target = document.getElementById(p.id);
-            if (!target) return;
-            // Align the post's top (title) under the navbar — 'center' landed mid-article
-            // on any post taller than the screen
-            target.scrollIntoView({
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-              block: 'start',
-            });
-            history.replaceState(null, '', `#${p.id}`);   // shareable link to this post
-          });
-          timeline.appendChild(a);
-        });
-    });
-  }
-
-  /* ── Post cards ──────────────────────────────────────── */
-  const cardCol = document.querySelector('.blog-layout .card-col');
-  if (!cardCol) return;
-  cardCol.innerHTML = '';
-
-  const loads = sorted.map((p, i) => {
-    const bodyId = `post-body-${p.id.replace('post-', '')}`;
-    const card   = document.createElement('div');
-    card.id        = p.id;
-    card.className = 'card post-card';
-    card.style.setProperty('--stagger-i', i);
-    // An entry in the notebook: numbered in the order written, dated with the gold stamp
-    const num = String(sorted.length - i).padStart(2, '0');
-    const [yy, mm, dd] = p.date.split('-');
-    card.innerHTML =
-      `<header class="entry-head"><span class="edge-k">Entry ${num}</span>` +
-        `<time class="stamp-g" datetime="${p.date}" title="${formatDate(p.date)}">'${yy.slice(2)} ${mm} ${dd}</time></header>` +
-      `<h2 class="post-title">${p.title}</h2>` +
-      `<div class="post-meta"><span>${p.tags}</span></div>` +
-      `<div id="${bodyId}" class="post-body"></div>` +
-      `<p class="entry-end">— end of entry ${num}</p>`;
-    if (i > 0) cardCol.insertAdjacentHTML('beforeend', '<div class="perf-rule entry-rule" aria-hidden="true"></div>');
-    cardCol.appendChild(card);
-
-    // Fetch and render markdown body
-    return fetch(p.file)
-      .then(res => {
-        if (!res.ok) throw new Error(`${res.status} — ${p.file}`);
-        return res.text();
-      })
-      .then(md => {
-        const el = document.getElementById(bodyId);
-        const cleaned = stripFrontmatter(md);
-        if (el) {
-          el.innerHTML = marked.parse(cleaned);
-          // Inject reading time into post-meta
-          const wordCount = cleaned.replace(/[#*`[\]()>_~-]/g, '').split(/\s+/).filter(Boolean).length;
-          const mins = Math.max(1, Math.ceil(wordCount / 200));
-          const metaEl = card.querySelector('.post-meta');
-          if (metaEl) {
-            const span = document.createElement('span');
-            span.className = 'read-time';
-            span.textContent = `${mins} min read`;
-            metaEl.appendChild(span);
-          }
-        }
-      })
-      .catch(err => {
-        const el = document.getElementById(bodyId);
-        if (el) el.innerHTML =
-          `<p style="color:var(--text-muted);font-size:12px;">` +
-          `Could not load post. (${err.message})</p>`;
-      });
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openSheet(+a.dataset.i);
+  });
+  sheet.addEventListener('click', e => {
+    if (e.target === bg || e.target.closest('.x')) return closeSheet();
+    const b = e.target.closest('.nx button');
+    if (b) openSheet(+b.dataset.i, false);
+  });
+  addEventListener('keydown', e => {
+    if (!sheet.classList.contains('open')) return;
+    if (e.key === 'Escape') closeSheet();
+    else if (e.key === 'Tab') {               // keep focus inside the sheet
+      const f = [...pg.querySelectorAll('button, a[href]')];
+      const k = f.indexOf(document.activeElement);
+      if (e.shiftKey && k <= 0) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
   });
 
-  loads.forEach(p => window.pbTrack?.(p));  // drive the arrival progress bar
-
-  /* ── Timeline: a gold marker that follows the reading ──── */
-  // One marker slides along the rail, tied to the scroll position: it sits on a post's date
-  // when that post's title reaches the top of the page (where a timeline click lands it) and
-  // slides toward the next date as you read on. A click's smooth scroll therefore carries it
-  // through every post on the way, at the scroll's own pace. The date being read is lit too.
-  if (timeline) {
-    const entries  = [...timeline.querySelectorAll('.timeline-entry')];
-    const cards    = [...cardCol.querySelectorAll('.post-card')];
-    const scroller = document.querySelector('.page-wrapper');
-    const marker   = document.createElement('span');
-    marker.className = 'timeline-marker';
-    marker.setAttribute('aria-hidden', 'true');
-    timeline.appendChild(marker);
-
-    // Cached geometry, re-measured when layout can change: the scroll position at which each
-    // post "arrives" (title under the navbar, as a click lands it) and each date's height on the rail
-    let arrive = [], dotY = [], current = -1;
-    function measure() {
-      if (!scroller) return;
-      const max = scroller.scrollHeight - scroller.clientHeight;
-      const top = scroller.getBoundingClientRect().top - scroller.scrollTop;
-      const land = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
-      arrive = cards.map(c => {
-        const cs = getComputedStyle(c);
-        // minus any entrance-animation offset still running (the rect includes the transform, layout doesn't)
-        const shift = cs.transform && cs.transform !== 'none' ? new DOMMatrixReadOnly(cs.transform).m42 : 0;
-        const at = c.getBoundingClientRect().top - shift - top - land - (parseFloat(cs.scrollMarginTop) || 0);
-        return Math.min(max, Math.max(0, at));
-      });
-      dotY = entries.map(a => a.offsetTop + a.offsetHeight / 2);
-      follow();
+  /* ── On a phone: pull the sheet down from its top to put it away ── */
+  let sy = null, dy = 0;
+  pg.addEventListener('touchstart', e => {
+    sy = pg.scrollTop <= 0 ? e.touches[0].clientY : null;
+    dy = 0;
+    pg.style.transition = 'none';
+  }, { passive: true });
+  pg.addEventListener('touchmove', e => {
+    if (sy == null) return;
+    dy = Math.max(0, e.touches[0].clientY - sy);
+    if (dy > 0) {
+      e.preventDefault();
+      pg.style.transform = `translate(-50%, ${dy}px)`;
+      bg.style.opacity = Math.max(.2, 1 - dy / 400);
     }
+  }, { passive: false });
+  pg.addEventListener('touchend', () => {
+    pg.style.transition = ''; pg.style.transform = ''; bg.style.opacity = '';
+    if (sy != null && dy > 110) closeSheet();
+    sy = null;
+  });
 
-    function follow() {
-      if (!arrive.length) return;
-      const y = scroller.scrollTop + 2;                        // 2 px of slack for rounding
-      let i = 0;
-      while (i < arrive.length - 1 && arrive[i + 1] <= y) i++;
-      // between post i's arrival and post i+1's, slide between their dates
-      let pos = dotY[i];
-      if (i < arrive.length - 1 && arrive[i + 1] > arrive[i]) {
-        const f = Math.min(1, Math.max(0, (y - arrive[i]) / (arrive[i + 1] - arrive[i])));
-        pos += f * (dotY[i + 1] - dotY[i]);
-      }
-      marker.style.transform = `translateY(${pos}px)`;
-      if (i !== current) {
-        current = i;
-        entries.forEach((a, k) => {
-          a.classList.toggle('is-active', k === i);
-          if (k === i) a.setAttribute('aria-current', 'location');
-          else         a.removeAttribute('aria-current');
-        });
-      }
-    }
-
-    // Every scroll event (one per frame at most) — reads only scrollTop, so it stays cheap
-    (scroller || window).addEventListener('scroll', follow, { passive: true });
-    window.addEventListener('resize', measure);
-    // post bodies arriving, fonts swapping in, images loading — anything that changes the column's height
-    if ('ResizeObserver' in window) new ResizeObserver(() => measure()).observe(cardCol);
-    Promise.allSettled([...loads, document.fonts.ready]).then(measure);
-    measure();
-  }
-
-  // Arriving via notes.html#post-N (the home "Lately writing" link): posts above the target
-  // grow as their bodies load and web fonts swap in, so re-align after both.
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target) {
-    Promise.allSettled([...loads, document.fonts.ready])
-      .then(() => requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })));
-  }
-});
+  /* ── notes.html#post-N opens that note ── */
+  const fromHash = () => {
+    const i = P.findIndex(p => '#' + p.id === location.hash);
+    if (i >= 0) openSheet(i);
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
+})();

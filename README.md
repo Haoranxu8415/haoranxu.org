@@ -8,7 +8,9 @@ Personal portfolio of Haoran Xu — student at UBC Sauder BUCS, building at the 
 
 ## Design System
 
-Emerald × Champagne Gold. Two typefaces: Cormorant Garamond (display/identity) and DM Sans (UI text). All color tokens are defined as CSS custom properties in `assets/css/style.css` under section 1 (Tokens).
+Light: paper, glass, gold light. Paper ground (#FBFAF7 → #ECE6DA), ink text, frosted glass panels, and gold used as light — a seam of light under links, pools of light behind the hero, the kit as solid gold blocks. One typeface, Inter Tight (a second word set lighter, in bronze). Tokens are CSS custom properties in `assets/css/style.css` §1.
+
+Motion (style.css §6, all off under `prefers-reduced-motion`): on arrival the glass condenses in, then what is on it (`data-in`, pure CSS); cards stand up from further away as they scroll into view (`data-sc`, main.js); glass lifts under the pointer (`.lift`, hover devices only); between pages the old page sinks and the new one rises (cross-document view transitions, in browsers that support them).
 
 ## Tech Stack
 
@@ -16,7 +18,7 @@ Emerald × Champagne Gold. Two typefaces: Cormorant Garamond (display/identity) 
 - Node 18+ — only for `tools/build.mjs` (no packages to install)
 - [marked.js](https://marked.js.org) — Markdown rendering for Notes
 - Font Awesome brand icons — inlined as small SVGs on the contact page (CC BY 4.0)
-- Cormorant Garamond + DM Sans — self-hosted in `assets/fonts/` (SIL OFL 1.1)
+- Inter Tight (variable) — self-hosted in `assets/fonts/` (SIL OFL 1.1)
 - GitHub Pages — hosting
 - Cloudflare — CDN and DNS
 
@@ -24,9 +26,9 @@ Emerald × Champagne Gold. Two typefaces: Cormorant Garamond (display/identity) 
 
 ```
 index.html              Home (served at /)
-gallery.html            Photography, as rolls (index → rolls of prints) with lightbox
-works.html              Works index
-notes.html              Writing, rendered from Markdown
+gallery.html            Photography: glass covers filter one wall; a viewer with swipe (#photoN opens one)
+works.html              Works: the newest as a feature, the rest as a list
+notes.html              Writing: an index; a note rises as a glass sheet (#post-N opens one)
 contact.html            Contact and social links
 404.html                Not-found page (absolute links — served at any path); sends old /home.html links to /
 sitemap.xml, robots.txt Search engines: page list; robots keeps /posts/ (note bodies) out of search
@@ -34,17 +36,19 @@ sitemap.xml, robots.txt Search engines: page list; robots keeps /posts/ (note bo
 works/                  Individual work detail pages
 posts/                  Markdown files for Notes articles
 tools/build.mjs         Writes the generated blocks into the pages (see Build)
-_partials/nav.html      The navbar, once — copied into every page by the build
+_partials/nav.html      The navbar + phone menu + the kit's gold gradients, once — copied into every page by the build
 
 assets/
-  css/style.css         All styles — labelled sections (§0 self-hosted fonts)
-  fonts/                Cormorant Garamond + DM Sans woff2 (latin, latin-ext) + OFL licences
+  css/style.css         All styles — labelled sections (§0 font, §6 motion)
+  fonts/                Inter Tight variable woff2 (latin, latin-ext) + OFL licence
   js/data.js            Single source of truth: WORKS + POSTS arrays
-  js/home.js            Home: name/print layout, scattered kit drawings, latest line, film strip
-  js/notes.js           Renders Notes timeline and post cards
-  js/main.js            Page transitions, progress bar, lightbox, navbar (ink, frost, mobile index)
+  js/main.js            Every page: navbar glass + capsule, phone menu, scroll reveal, Copy, Vancouver time
+  js/home.js            Home: the kit around the print, latest line, three doors, pointer depth
+  js/gallery.js         Gallery: cover filter, viewer (arrows, keys, swipe), #photoN
+  js/notes.js           Notes: index, glass sheet (pull down to close on a phone), #post-N
   images/
-    gallery/            Originals (archive) + thumbs/ (720w) + large/ (2400) + mini/ (320w, home film strip)
+    favicon.svg, icon*.png  Site icon "Hx" (letters as outlines); favicon.ico is at the root
+    gallery/            Originals (archive) + thumbs/ (720w) + large/ (2400) + mini/ (320w, covers and home)
     kexue/              Photos for A Winter's Light work page
     bubbles/            Screenshots for Information Bubbles work page
 ```
@@ -72,7 +76,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
      tags:  'Tag One · Tag Two',
    }
    ```
-3. The timeline, the numbered entries (Entry 01 = oldest), the count, and the home "Lately writing" line all update automatically.
+3. The index, the count, and the home "Lately writing" line all update automatically.
    Note bodies are kept out of search on purpose (`robots.txt` disallows `/posts/`).
 
 ### Add a Work
@@ -87,9 +91,10 @@ python3 -m http.server 8000      # then open http://localhost:8000
      href:    'works/your-page.html',
      excerpt: 'One or two sentences for the card.',
      stats:   [['5', 'models'], ['4,800', 'API calls']],   // optional — only figures stated on the work's page
+     cover:   'assets/images/…webp',   // or 'glyph:NAME' — a gold form from GLYPHS in tools/build.mjs
    }
    ```
-3. Copy the `<!-- build:file-head -->` and `<!-- build:file-next -->` markers into the new page (from any page in `works/`), then run `node tools/build.mjs` — it writes the file into `works.html` (numbered by date: File 01 = oldest), updates the count, and fills each work page's file label and its "Next ▸" link. (The deploy runs it too, but run it locally to preview.)
+3. Keep the `<!-- build:work-head -->` and `<!-- build:work-next -->` markers in the new page (the copied template has them); the figures in the rail (`<dl>` under the work-head block) are the page's own. Run `node tools/build.mjs` — it writes the work into `works.html` (the newest becomes the feature), updates the count, and fills each work page's rail top (cover, tag, title) and its "Next ▸" card. (The deploy runs it too, but run it locally to preview.)
 4. Add the page to `sitemap.xml`.
 5. The newest work (by `date`) becomes the home "Now researching" line automatically.
 
@@ -99,32 +104,25 @@ python3 -m http.server 8000      # then open http://localhost:8000
 2. Export WebP versions (EXIF rotation applied):
    - `thumbs/photoN.webp` — 720px wide, quality ~78 (gallery prints)
    - `large/photoN.webp` — 2400px long edge, quality ~82 (lightbox)
-   - `mini/photoN.webp` — 320px wide, quality ~72 (home film strip)
-3. Add a `.shot` block to its roll's `.roll-frames` in `gallery.html` (width/height = the thumb's pixel size — main.js sets the rows from them), and renumber the `.n` captions after it — numbers run across the whole gallery:
+   - `mini/photoN.webp` — 320px wide, quality ~72 (covers, home)
+3. Add a link to `#wall` in `gallery.html`, in series order (width/height = the thumb's pixel size; `data-s` = the series' index in `window.SERIES` at the foot of the page):
    ```html
-   <div class="shot">
-     <span class="print"><img src="assets/images/gallery/thumbs/photoN.webp" width="720" height="480" decoding="async"
-          data-full="assets/images/gallery/large/photoN.webp" alt="Title" loading="lazy"
-          onerror="this.closest('.shot').style.display='none'" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 100</span></span></span>
-     <span class="cap"><span class="n">19 ▸</span><span class="t">Title</span></span>
-   </div>
+   <a class="pf glass" id="photoN" href="assets/images/gallery/large/photoN.webp" data-n="N" data-s="1" data-ex="105mm · f/4 · 1/125 s · ISO 100" data-sc><img src="assets/images/gallery/thumbs/photoN.webp" width="720" height="480" alt="Title" decoding="async" loading="lazy" /><span class="exif"><span>105mm</span><span>f/4</span><span>1/125 s</span><span>ISO 100</span></span></a>
    ```
-   The `.exif` values come from the original's EXIF (`mdls photoN.JPG` on macOS); leave the span out if it has none.
-   A new roll is a new `<section class="roll">` plus an entry in the `.roll-index` at the top; update the frame / roll counts there and in `.gallery-count`.
-4. Optionally add it to the home film strip (the `P` list in `assets/js/home.js`, uses the `mini/` version).
+   The EXIF values come from the original (`mdls photoN.JPG` on macOS); leave them out if it has none.
+   Update the count on that series' cover and in the page head. A new series is a new cover button plus an entry in `window.SERIES`.
 
 ### Home page
 
 `index.html` holds the markup; everything that moves or is placed is in `assets/js/home.js`:
 
-- **Latest line** — "Now researching" (newest `WORKS` entry) and "Lately writing" (newest `POSTS` entry) alternate every 2.8 s. Nothing to edit by hand.
-- **Film strip** — the `P` list: `[photo number, title, width, height]` of the `mini/` image.
-- **Kit drawings** — the `KIT` list: `name` (shown on hover), `vb` (the SVG viewBox size; all drawings share one scale, so a bigger object gets a bigger viewBox) and `svg` (the line drawing). Pieces are placed automatically into the free space around the portrait; on screens ≥ 1800 px they stay right of "Xu". At ≤ 900 px only a few go in the space left of the portrait — three on a phone, four on a tablet, picked in `MOBILE_KIT` order (indexes into `KIT`).
-- **Date stamp / "Field notes" date** — today's date, set in the browser.
+- **Latest line** — "Now researching" (newest `WORKS` entry) and "Lately writing" (newest `POSTS` entry) alternate every 3.2 s. Nothing to edit by hand.
+- **Kit** — the `KIT` list: `name` (shown on hover), `vb` (the SVG viewBox) and `svg` (solid gold shapes painted with the gradients in `_partials/nav.html`). Where each piece sits: `DESK` and `PHONE` (`[kit index, left %, top %, width, tilt]`).
+- **Three doors** — Gallery / Works / Notes cards, built from `data.js`; the gallery door's photos are `mini/` images listed in home.js.
 
 ### Navigation
 
-The navbar lives once, in `_partials/nav.html`. Edit it there — a link, the one-line notes in the phone menu (`.nav-desc`), the contact line at its foot (`.nav-foot`) — then run `node tools/build.mjs`; it copies it into every page with the right link prefix (`./`, `../` for `works/`, `/` for `404.html`) and marks the current section `class="active"` (the gold underline follows it).
+The navbar lives once, in `_partials/nav.html`. Edit it there — a link, the one-line notes in the phone menu, the contact line at its foot — then run `node tools/build.mjs`; it copies it into every page with the right link prefix (`./`, `../` for `works/`, `/` for `404.html`) and marks the current section (`class="on"`; the glass capsule sits under it).
 
 A new page needs the `<!-- build:nav -->` / `<!-- /build:nav -->` markers where the navbar goes (copy them from any page) and a line in `PAGES` in `tools/build.mjs`; pages in `works/` are picked up automatically. The build refuses to run if a page has a navbar but isn't listed, so none can be left behind.
 
@@ -137,7 +135,7 @@ The site is plain static HTML, but a few blocks repeat or mirror `data.js`. Each
 |---|---|---|
 | `nav` | `_partials/nav.html` | every page |
 | `works`, `works-count` | `WORKS` in `assets/js/data.js` | `works.html` |
-| `file-head`, `file-next` | `WORKS` in `assets/js/data.js` | each page in `works/` |
+| `work-head`, `work-next` | `WORKS` in `assets/js/data.js` | each page in `works/` |
 
 ```
 node tools/build.mjs          # rewrite the blocks
