@@ -70,6 +70,8 @@ a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+/* after a click or tap there is no ring (the class is set by the script in the navbar) */
+.mouse :focus-visible:not(input, textarea, select) { outline: none; }
 ::selection { background: rgba(227, 203, 152, .55); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--side); }
@@ -119,10 +121,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-links { position: relative; display: flex; }
 .nav-links a { position: relative; z-index: 1; display: block; padding: 8px 14px; font-size: 13.5px; color: var(--ink-2); transition: color .25s; }
 .nav-links a.on, .nav-links a:hover { color: var(--ink); }
-/* the glass capsule: under the current page, follows the pointer */
-.nav-ind { position: absolute; left: 0; top: 50%; height: 34px; margin-top: -17px; width: 0; border-radius: 99px; pointer-events: none;
-  background: var(--glass-fill); box-shadow: var(--glass-edge), 0 4px 10px -4px rgba(var(--shadow), .25); transition: transform .5s var(--ease), width .5s var(--ease); }
-.no-js-ind .nav-links a.on { background: var(--glass-fill); box-shadow: var(--glass-edge); border-radius: 99px; }
+/* the glass capsule. At rest it is drawn by CSS under the current link, so it is there on the first
+   frame and never waits for a script or a font. While the pointer is over the links a twin that can
+   slide takes over, starting from the same spot */
+.nav-links a.on::before, .nav-ind { content: ''; position: absolute; top: 50%; height: 34px; margin-top: -17px; border-radius: 99px; pointer-events: none;
+  background: var(--glass-fill); box-shadow: var(--glass-edge), 0 4px 10px -4px rgba(var(--shadow), .25); }
+.nav-links a.on::before { left: 0; right: 0; z-index: -1; }
+.nav-ind { left: 0; width: 0; opacity: 0; transition: transform .5s var(--ease), width .5s var(--ease); }
+.nav-links.live .nav-ind { opacity: 1; }
+.nav-links.live a.on::before { opacity: 0; }
 .burger { display: none; position: relative; width: 42px; height: 42px; border-radius: 50%; z-index: 61; }
 .burger i { position: absolute; left: 14px; width: 14px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: transform .45s var(--ease); }
 .burger i:first-child { top: 17px; } .burger i:last-child { top: 23px; }
@@ -201,10 +208,15 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root) { animation: vt-sink .45s ease both; }
 ::view-transition-new(root) { animation: vt-rise .7s var(--ease) both; }
+/* the bar looks the same on both pages: swap it in one frame, no crossfade (a crossfade shows two capsules) */
 ::view-transition-group(nav) { animation: none; }
-/* the bar arriving alone (the last page's was a floating pill, which sank with its page): fade in a beat later */
-::view-transition-new(nav):only-child { animation: vt-nav-in .5s var(--ease) .18s both; }
-::view-transition-old(nav):only-child { animation: vt-sink .3s ease both; }
+::view-transition-old(nav) { animation: none; opacity: 0; }
+::view-transition-new(nav) { animation: none; }
+/* the last page's bar was a floating pill: it goes at once, and the bar arriving alone fades in after it */
+::view-transition-old(nav-gone) { animation: vt-gone .18s ease both; }
+::view-transition-old(nav):only-child { opacity: 1; animation: vt-gone .18s ease both; }
+::view-transition-new(nav):only-child { animation: vt-nav-in .45s var(--ease) .2s both; }
+@keyframes vt-gone { to { opacity: 0; } }
 @keyframes vt-nav-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes vt-sink { to { opacity: 0; transform: scale(.97); filter: blur(6px); } }
 @keyframes vt-rise { from { opacity: 0; transform: translateY(30px); } }

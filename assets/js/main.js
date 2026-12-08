@@ -17,27 +17,35 @@
     onScroll();
   }
 
-  /* ── The glass capsule: under the current page's link, follows the pointer ── */
+  /* ── The glass capsule: at rest CSS draws it under the current link; while the pointer is over
+     the links a twin takes over from that spot and follows it, then slides home and hands back ── */
   const links = document.querySelector('.nav-links');
   if (links) {
     const ind = links.querySelector('.nav-ind');
     const cur = links.querySelector('a.on');
-    const place = a => {
-      if (!a) { ind.style.width = '0px'; return; }
-      ind.style.width = a.offsetWidth + 'px';
-      ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    let home;
+    const put = (a, slide) => {
+      ind.style.transition = slide ? '' : 'none';
+      ind.style.width = (a ? a.offsetWidth : 0) + 'px';
+      ind.style.transform = `translateX(${a ? a.offsetLeft : 0}px)`;
     };
-    // first placement without a slide in from the left
-    ind.style.transition = 'none'; place(cur);
-    requestAnimationFrame(() => requestAnimationFrame(() => (ind.style.transition = '')));
+    const go = a => {
+      clearTimeout(home);
+      if (!links.classList.contains('live')) { put(cur, false); ind.offsetWidth; links.classList.add('live'); }
+      put(a, true);
+    };
+    const back = () => {
+      if (!links.classList.contains('live')) return;
+      if (!cur) { links.classList.remove('live'); return; }
+      put(cur, true);
+      home = setTimeout(() => links.classList.remove('live'), 500);
+    };
     links.querySelectorAll('a').forEach(a => {
-      a.addEventListener('pointerenter', () => place(a));
-      a.addEventListener('focus', () => place(a));
+      a.addEventListener('pointerenter', () => go(a));
+      a.addEventListener('focus', () => go(a));
     });
-    links.addEventListener('pointerleave', () => place(cur));
-    links.addEventListener('focusout', () => place(cur));
-    document.fonts?.ready.then(() => place(cur));
-    addEventListener('resize', () => place(cur));
+    links.addEventListener('pointerleave', back);
+    links.addEventListener('focusout', e => { if (!links.contains(e.relatedTarget)) back(); });
   }
 
   /* ── Phone menu: the screen frosts over ── */
