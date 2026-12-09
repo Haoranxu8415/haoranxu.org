@@ -1,10 +1,10 @@
 
-It started with something a classmate said: go register a domain in your own name, even if you just leave it there as a placeholder.
+It started with something a classmate said. He told me to register a domain in my own name, even if I only left it there as a placeholder.
 
-I did not think too much about it at the time. But the idea landed. In the summer of 2025, I bought the domain and started building. My frontend skills were limited, what came out was rough, but I knew what I wanted this to become.
+I didn't think much of it at the time, but the idea stayed with me. In the summer of 2025 I bought the domain and started building. My frontend skills were limited and the first version was rough, but I already knew what I wanted it to become.
 
-I am not a student with particularly impressive standardised test scores. For a long time, I was aware that other people's understanding of me was incomplete. They saw certain numbers and missed everything else. But that everything else was precisely what I cared most about: what I had done, why I had done it, how I thought about things. There was nowhere to put any of that.
+I am not a student with especially impressive standardised test scores. For a long time I felt that people only knew part of me. They saw a few numbers and missed the rest, and the rest was what I cared about most, like what I had done, why I had done it and how I think. I had nowhere to put any of that.
 
-I have always felt that a person's life is a story. Famous or forgotten, I want the one who writes it down to be me. Not a summary written by someone else. Not a resume that reduces everything to bullet points. My own words, about the things I actually lived through.
+I have always felt that a person's life is a story, and whether mine ends up famous or forgotten, I want to be the one who writes it. I don't want a summary someone else wrote, or a resume that turns everything into bullet points. I want my own words about the things I actually lived through.
 
-This website is that place. It holds everything I want to say to the world: the photographs I took, the projects I built, the thoughts I wrote down. Incomplete, still growing, but every part of it is something I chose to put here.
+This website is where I do that. It holds what I want to say to the world, the photos I took, the projects I built and the thoughts I wrote down. It is unfinished and still growing, and everything on it is something I chose to put here.

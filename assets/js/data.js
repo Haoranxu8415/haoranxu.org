@@ -45,8 +45,8 @@ const WORKS = [
     date:  '2026-01-01',
     href:  'works/dark-patterns.html',
     cover: 'glyph:bars',
-    stats: [['5', 'models'], ['4,800', 'API calls'], ['4,619', 'observations'], ['8', 'products']],
-    excerpt: 'An ongoing study into whether visual design in AI-powered shopping interfaces can independently shift model judgement, beyond what the numbers alone convey.',
+    stats: [['5', 'models'], ['4,800', 'API calls'], ['4,619', 'valid observations'], ['8', 'products']],
+    excerpt: 'An ongoing study of whether the visual design of a shopping page can change how AI models judge a product, even when the prices and facts stay the same.',
   },
   {
     title: 'Information Bubbles',
@@ -54,7 +54,7 @@ const WORKS = [
     date:  '2025-01-01',
     href:  'works/algorithm-mirror.html',
     cover: 'assets/images/bubbles/proj1.webp',
-    excerpt: 'An interactive prototype simulating social media recommendation algorithms. Users experience firsthand how their own behaviour shapes what they see, and what that reveals about them.',
+    excerpt: 'An interactive prototype of a social media feed with its own recommendation algorithm. As you scroll, you watch your own clicks change what it shows you, and at the end it tells you who it thinks you are.',
   },
   {
     title: 'WYEF · Shadow Walker',
@@ -63,7 +63,7 @@ const WORKS = [
     href:  'works/wyef-shadow-walker.html',
     cover: 'glyph:shadow',
     stats: [['Best Narrative', 'award'], ['Bronze', 'global finish'], ['Top 20', 'of 76 teams']],
-    excerpt: 'A business concept for a stealth-adventure game, designed and produced under competition pressure. Responsible for visual concept design and the narrative video.',
+    excerpt: 'A business plan for a stealth adventure game, made for an international competition on a very tight deadline. I was responsible for the visual concept and the pitch video.',
   },
   {
     title: "A Winter's Light",
@@ -71,7 +71,7 @@ const WORKS = [
     date:  '2023-01-01',
     href:  'works/kexue-island.html',
     cover: 'assets/images/kexue/kexue02.webp',
-    excerpt: 'Winter light over a still lake and bare forest in Hefei, 2023. The first time I went somewhere specifically to photograph.',
+    excerpt: 'Low winter light over a still lake and bare trees in Hefei, December 2023. It was the first time I went somewhere just to take photographs.',
   },
 ];
 
@@ -100,7 +100,7 @@ const POSTS = [
   {
     id:    'post-4',
     file:  'posts/photography-invitation.md',
-    title: 'Not a Document. An Invitation.',
+    title: 'An Invitation',
     date:  '2025-07-08',
     tags:  'Photography · Personal Reflection',
   },

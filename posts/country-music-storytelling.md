@@ -1,14 +1,14 @@
 
-I listen to a lot of music. CPop, KPop, HKPop, every Taylor Swift album from her debut through Midnights. All kinds. But if I had to pick one genre, I would say country.
+I listen to a lot of music, from C-pop, K-pop and HK-pop to every Taylor Swift album from her debut through Midnights. If I had to pick one genre, though, it would be country.
 
-The reason is simple: one song, one story.
+The reason is simple. Each song tells one story.
 
-Country music has something that most pop rarely does. It is not in a hurry. It will tell you where someone lives, what they do, who they loved, what they lost. It gives you a complete slice of a life in three minutes, lets you step inside it for a while, and then lets you leave.
+Country music has something most pop songs don't. It isn't in a hurry. It tells you where someone lives, what they do, who they loved and what they lost. In three minutes it gives you a whole slice of someone's life, lets you step inside it for a while and then lets you go.
 
-Taylor Swift's Mine is one of my favourite examples. The song starts with two young people meeting, and ends somewhere years later, in a kitchen, mid-argument, then reconciled. It never states its central idea directly. Instead it brings you in through detail: a boy working part-time at a restaurant, a meeting by the river, a fight, then the words "we'll be alright." The Last Time is about opening the door again after being let down too many times. All Too Well is a scarf and a relationship remembered with painful clarity. Begin Again is a person sitting alone in a cafe, slowly learning to trust again. Every song is someone standing somewhere specific, living through something specific.
+Taylor Swift's "Mine" is one of my favourite examples. It starts with two young people meeting and ends years later in a kitchen, in the middle of an argument that they get through. It never states its main idea outright. It brings you in through details instead, a boy working part-time at a restaurant, a meeting by the river, a fight, and then the line "we'll be alright." "The Last Time" is about opening the door again after being let down too many times. "All Too Well" is a scarf and a relationship remembered with painful clarity. "Begin Again" is someone sitting alone in a café, slowly learning to trust again. Each song puts someone in a specific place, going through something specific.
 
-I listen to music when I am moving. Walking, on the bus, any moment in transit. I have noticed that different music gives the same journey a completely different feeling, the beat and the landscape weaving into something that is hard to describe. A good country song paired with the right stretch of road can make me feel like I am not just listening to someone else's story. I am living it for a moment.
+I mostly listen to music while I'm moving, walking or on the bus or anywhere in between. I've noticed that different music can make the same trip feel completely different, as the beat and the view outside mix into something hard to describe. A good country song on the right stretch of road can make me feel like I'm living someone else's story for a moment instead of just hearing it.
 
-I have always thought that one of the most remarkable things humans do is tell stories. Not because stories help us escape reality, but because good ones pull us deeper into it, into someone else's reality, into a feeling we would never have felt otherwise, into a version of the world we would never have seen on our own.
+I have always thought that telling stories is one of the most remarkable things people do. Good stories don't help us escape reality. They pull us further into it, into someone else's life, into feelings we would never have had otherwise and into a version of the world we would never have seen by ourselves.
 
-That is what country music gives me. And it is what I have always wanted to do.
+That is what country music gives me, and it is what I have always wanted to do myself.

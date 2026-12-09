@@ -1,22 +1,22 @@
 
 Of all the games I have played, Detroit: Become Human is the one I would come closest to calling a masterpiece.
 
-I came to it because the premise already interested me: androids, consciousness, free will, the question of what makes something alive. These are things I think about anyway. But what made it impossible to put down was the first chapter. This was not a story I was watching. It was a story I was inside. Every choice carried weight, every conversation was building toward something. I had never felt that kind of immersion before.
+I picked it up because the premise already interested me. It is about androids, consciousness, free will and what makes something alive, which are things I think about anyway. What actually kept me playing was the first chapter. It didn't feel like a story I was watching. It felt like one I was inside, where every choice mattered and every conversation was leading somewhere. I had never been that immersed in a game before.
 
-Then came The Bridge. Hank raised his gun at Connor.
+Then came the chapter called The Bridge, where Hank points his gun at Connor.
 
-I did not expect him to pull the trigger.
+I didn't expect him to pull the trigger.
 
-On the surface, Hank is someone who hates androids. He complains about them, mocks them, never hides his contempt. But across the whole game, he keeps showing up. Keeps staying. I thought I understood him.
+On the surface Hank hates androids. He complains about them, mocks them and never hides his contempt. But through the whole game he keeps showing up and keeps staying, so I thought I understood him.
 
 Then he killed Connor.
 
-Afterwards I understood what had actually happened. That shot was not a moment of impulse. It was the accumulated weight of everything: every time Connor put the mission above Hank's safety, every cold response instead of a human one, every fracture in the relationship. Hank never stopped caring about android lives. He cared so much that he could not accept Connor killing one without feeling anything. He did not shoot Connor out of hatred. He shot him because the disappointment had crossed a line he did not know he had.
+Later I understood what had happened. The shot wasn't a sudden impulse. It came from everything that had built up between them, every time Connor put the mission above Hank's safety, every cold answer where a human one should have been, every crack in their relationship. Hank had never stopped caring about android lives. He cared so much that he couldn't accept Connor killing one without feeling anything. He didn't shoot Connor because he hated him. He shot him because his disappointment had crossed a line he didn't know he had.
 
-It made me think about something. We build models of people. We watch how they behave, we form a picture, we start to predict. But under pressure, in uncertainty, people make choices that break every prediction. Not because they have changed, but because we never saw all of them to begin with.
+It made me think about how we form pictures of people. We watch how they act, build an idea of who they are and start predicting what they will do. Under pressure, though, people make choices that break every prediction. Usually they haven't changed at all. We just never saw all of them in the first place.
 
-Hank was always that Hank. I just only ever saw the part he let me see.
+Hank was always that Hank. I had only seen the part of him he let me see.
 
-Later, near the end of the game, Hank dies by suicide at his home. I sat there for a while without moving. That ending is not dramatic. It is not a climax. It is just a person, in an ordinary place, making a decision no one saw coming.
+Near the end of the game, Hank dies by suicide at home. I sat there for a while without moving. The ending isn't dramatic, and the game doesn't build it up as a climax. It is just a person in an ordinary place making a decision no one saw coming.
 
-Maybe that is what people actually look like. Complex, unpredictable, and most likely to surprise you at exactly the moment you think you finally know them.
+Maybe that is what people are really like. They are complicated and hard to predict, and they tend to surprise you right when you think you finally know them.

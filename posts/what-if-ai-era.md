@@ -1,16 +1,16 @@
 
-I like thinking about what if.
+I like thinking about "what if."
 
-Not about my own life. I think a single person's life has a high tolerance for error — one choice rarely pushes everything onto a completely different track. But zoom out, and look at what a decision does to the world, and that changes entirely.
+I don't mean my own life. I think one person's life has a lot of room for error, and a single choice rarely sends everything down a completely different track. When you zoom out and look at what one decision can do to the world, though, it is a different story.
 
-The season two finale of For All Mankind is one of the most powerful what ifs I have encountered. The show is set in an alternate history where the Soviet Union reached the moon first, keeping the Cold War alive and escalating, its shadow stretching all the way to the lunar surface. The tension of the entire season peaks in the finale: American and Soviet forces face off on the moon, a nuclear threat closing in, the situation on the edge of collapse.
+The season two finale of For All Mankind is one of the strongest "what ifs" I have seen. The show is set in an alternate history where the Soviet Union reached the moon first, so the Cold War keeps going and keeps escalating until it reaches the moon itself. The tension of the whole season peaks in the finale. American and Soviet forces face off on the moon, a nuclear threat is closing in, and everything is close to falling apart.
 
-Then a few people make a few decisions, and everything changes. Danielle ignores her orders and completes the docking between the American and Soviet spacecraft anyway. Ed chooses to destroy an American military asset rather than shoot down the other ship. Two ordinary people, under extraordinary pressure, each making a choice that makes reconciliation possible.
+Then a few people make a few decisions and everything changes. Danielle ignores her orders and finishes docking the American and Soviet spacecraft anyway. Ed chooses to destroy an American military asset instead of shooting down the other ship. They are ordinary people under enormous pressure, and each of them makes a choice that makes peace possible.
 
-What strikes me is not the drama of it. It is the question the show is really asking: how many moments like this have there been in actual history, where one person choosing differently sent the world down a completely different path? We will never know, because only one timeline exists. But the question is worth sitting with.
+What stays with me isn't the drama. It is the question underneath it. How many moments like this have there been in real history, where one person choosing differently sent the world somewhere else entirely? We will never know, because there is only one timeline, but I think the question is worth thinking about.
 
-What I have been thinking about lately is a different kind of amplification. In the AI era, a single product decision can reshape how hundreds of millions of people access information within months. A copyright ruling can determine the relationship between creators and models for decades. A choice about training data can quietly shape something before anyone has realised what has been shaped.
+Lately I have been thinking about a different kind of amplification. In the AI era, one product decision can change how hundreds of millions of people get information within a few months. One copyright ruling can set the relationship between creators and AI models for decades. A choice about training data can quietly shape something before anyone notices what has been shaped.
 
-These decisions are not made on the moon. They are not made under spotlights, by people everyone knows. They happen in conference rooms and courtrooms, quietly, without the weight they carry being visible to most people watching.
+These decisions aren't made on the moon, under spotlights, by people everyone knows. They are made quietly in meeting rooms and courtrooms, and most people watching can't see how much weight they carry.
 
-But the weight is real. I just think it has never been more worth paying attention to.
+The weight is real, though, and I think it has never been more worth paying attention to.
