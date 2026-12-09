@@ -112,7 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0 clamp(16px, 3vw, 40px); view-transition-name: nav;
   transition: top .5s var(--ease), left .5s var(--ease), right .5s var(--ease), height .5s var(--ease), padding .5s var(--ease); }
 .nav::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; border-radius: 99px; transition: opacity .35s;
-  background: rgba(251,250,247,.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  background: rgba(251,250,247,.82); -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2);
   box-shadow: var(--glass-edge), 0 14px 34px -16px rgba(var(--shadow), .45); }
 .nav.scrolled { top: 10px; left: max(12px, calc(50% - 380px)); right: max(12px, calc(50% - 380px)); height: 52px; padding: 0 8px 0 22px; }
 .nav.scrolled::before { opacity: 1; }
@@ -131,6 +131,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-links { position: relative; display: flex; }
 .nav-links a { position: relative; z-index: 1; display: block; padding: 8px 14px; font-size: 13.5px; color: var(--ink-2); transition: color .25s; }
 .nav-links a.on, .nav-links a:hover { color: var(--ink); }
+/* over the photos the pill's links are a step darker, so they read on any picture */
+.nav.scrolled .nav-links a { color: #3A352F; }
+.nav.scrolled .nav-links a.on, .nav.scrolled .nav-links a:hover { color: var(--ink); }
 /* the glass capsule. At rest it is drawn by CSS under the current link, so it is there on the first
    frame and never waits for a script or a font. While the pointer is over the links a twin that can
    slide takes over, starting from the same spot */
