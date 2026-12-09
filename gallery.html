@@ -134,8 +134,8 @@
           <button class="cover glass" data-s="2" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo1.webp" alt="" /></span><b>Along the Water</b><small>2023 – 2024 · 4</small></button>
           <button class="cover glass" data-s="3" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo17.webp" alt="" /></span><b>A New Chapter</b><small>Vancouver · September 2026 · 2</small></button>
       </nav>
-      <button class="shelf-go prev glass" type="button" aria-label="Earlier series" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
-      <button class="shelf-go next glass" type="button" aria-label="More series" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button>
+      <button class="shelf-go prev glass ctl round s" type="button" aria-label="Earlier series" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg></button>
+      <button class="shelf-go next glass ctl round s" type="button" aria-label="More series" tabindex="-1"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
       <span class="shelf-bar" aria-hidden="true"><i></i></span>
     </div>
     <p class="story" id="story" aria-live="polite"></p>
@@ -172,12 +172,12 @@
   <!-- the viewer: arrows either side of the photo, close at the top right; swipe on a phone -->
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <div class="fr">
-      <button class="side prev glass" id="lbp" aria-label="Previous photo">←</button>
+      <button class="side prev glass ctl round l to-l" id="lbp" aria-label="Previous photo"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg></button>
       <div class="block glass"><img id="lbimg" alt="" /></div>
-      <button class="side next glass" id="lbn" aria-label="Next photo">→</button>
+      <button class="side next glass ctl round l to-r" id="lbn" aria-label="Next photo"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
     </div>
     <div class="bar"><div><b id="lbt"></b><br /><span id="lbs"></span></div><span id="lbe"></span></div>
-    <button class="x glass" id="lbx" aria-label="Close">✕</button>
+    <button class="x glass ctl round m" id="lbx" aria-label="Close"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
   </div>
 
   <script>window.SERIES = [{"title": "A Winter's Light", "meta": "Hefei · December 2023"}, {"title": "Hongcun", "meta": "Anhui · April 2024"}, {"title": "Along the Water", "meta": "2023 – 2024"}, {"title": "A New Chapter", "meta": "Vancouver · September 2026"}];</script>

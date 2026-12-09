@@ -106,8 +106,9 @@
     if (!b) return;
     e.preventDefault();
     const done = () => {
-      b.textContent = 'Copied'; b.classList.add('done');
-      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+      const t = b.querySelector('span') || b;
+      t.textContent = 'Copied'; b.classList.add('done');
+      setTimeout(() => { t.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, () => {});
   });
