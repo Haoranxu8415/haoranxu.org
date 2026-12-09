@@ -116,8 +116,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   box-shadow: var(--glass-edge), 0 14px 34px -16px rgba(var(--shadow), .45); }
 .nav.scrolled { top: 10px; left: max(12px, calc(50% - 380px)); right: max(12px, calc(50% - 380px)); height: 52px; padding: 0 8px 0 22px; }
 .nav.scrolled::before { opacity: 1; }
+.nav.snap, .nav.snap::before, .nav.snap .nav-links::after { transition: none; }
 .nav.scrolled .burger { box-shadow: none; background: none; }
-.nav-logo { font-weight: 600; font-size: 15px; letter-spacing: -.02em; position: relative; z-index: 61; }
+/* with the links showing, the pill is only as wide as what is in it: the name, a fine gold line, the links.
+   --pw is measured by the script in the navbar; space-between then leaves exactly that gap, so the links
+   glide in with the right edge as the bar gathers */
+@media (min-width: 761px) {
+  .nav.scrolled { left: max(12px, calc(50% - var(--pw, 760px) / 2)); right: max(12px, calc(50% - var(--pw, 760px) / 2)); }
+  .nav-links::after { content: ''; position: absolute; left: -11px; top: 50%; height: 16px; margin-top: -8px; width: 1px; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(180deg, transparent, rgba(156,122,69,.45), transparent); pointer-events: none; }
+  .nav.scrolled .nav-links::after { opacity: 1; }
+}
+.nav-logo { font-weight: 600; font-size: 15px; letter-spacing: -.02em; position: relative; z-index: 61; white-space: nowrap; flex-shrink: 0; }
 .nav-links { position: relative; display: flex; }
 .nav-links a { position: relative; z-index: 1; display: block; padding: 8px 14px; font-size: 13.5px; color: var(--ink-2); transition: color .25s; }
 .nav-links a.on, .nav-links a:hover { color: var(--ink); }

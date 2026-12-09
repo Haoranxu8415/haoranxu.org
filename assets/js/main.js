@@ -12,7 +12,19 @@
   /* ── Navbar: clear at the top, glass once the page slides under it ── */
   const nav = document.getElementById('nav');
   if (nav) {
-    const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+    // a scroll the reader makes gathers the bar slowly; a jump (the browser putting the page back where
+    // it was on reload or Back, the End key) puts it straight where it belongs
+    let lastY = scrollY;
+    const onScroll = () => {
+      const on = scrollY > 8;
+      if (on !== nav.classList.contains('scrolled')) {
+        const jump = Math.abs(scrollY - lastY) > 300;
+        if (jump) nav.classList.add('snap');
+        nav.classList.toggle('scrolled', on);
+        if (jump) { nav.offsetWidth; requestAnimationFrame(() => nav.classList.remove('snap')); }
+      }
+      lastY = scrollY;
+    };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

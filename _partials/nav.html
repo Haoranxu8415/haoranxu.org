@@ -39,6 +39,16 @@
 
       const nav = document.getElementById('nav');
       const off = () => (nav.style.viewTransitionName = 'none');
+
+      // the compact pill's width: its padding (22 + 8), the name, the gap with the gold line (20), the links
+      const logo = nav.querySelector('.nav-logo'), list = nav.querySelector('.nav-links');
+      const fit = () => {
+        const l = list.getBoundingClientRect().width;
+        if (l) nav.style.setProperty('--pw', Math.ceil(30 + logo.getBoundingClientRect().width + 20 + l) + 1 + 'px');
+      };
+      fit();
+      document.fonts?.ready.then(fit);
+      addEventListener('resize', fit);
       addEventListener('pageswap', e => {
         const vt = e.viewTransition;
         if (!vt) return;
@@ -47,7 +57,11 @@
       });
       addEventListener('pageshow', () => (nav.style.viewTransitionName = ''));
       addEventListener('pagereveal', e => {
+        // the page opens with the bar already in place, never gathering in front of the reader
+        nav.classList.add('snap');
         nav.classList.toggle('scrolled', scrollY > 8);
+        nav.offsetWidth;
+        requestAnimationFrame(() => nav.classList.remove('snap'));
         // the change can be interrupted: a click, key, wheel or touch ends it at once, and the click still lands.
         // While it runs the browser sends every click to <html>, not to what is under the pointer, so a click
         // that stopped it is handed on to the link or button that is there once the change is gone
