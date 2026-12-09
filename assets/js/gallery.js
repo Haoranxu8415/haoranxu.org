@@ -26,6 +26,60 @@
   }
   covers.addEventListener('click', e => { const b = e.target.closest('.cover'); if (b) filter(b.dataset.s); });
 
+  /* ── The shelf: which ends have more, the arrows, the track; the series you pick slides fully into view ── */
+  const shelf = document.getElementById('shelf');
+  if (shelf) {
+    const bar = shelf.querySelector('.shelf-bar i');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const how = () => (reduce.matches ? 'auto' : 'smooth');
+    const pad = () => parseFloat(getComputedStyle(covers).scrollPaddingLeft) || 0;
+    const sync = () => {
+      const max = covers.scrollWidth - covers.clientWidth, x = covers.scrollLeft, can = max > 2;
+      shelf.classList.toggle('can', can);
+      shelf.classList.toggle('more-l', can && x > 2);
+      shelf.classList.toggle('more-r', can && x < max - 2);
+      // the arrows sit level with the middle of the pictures
+      const ci = covers.querySelector('.cover[aria-pressed="false"] .ci');
+      if (ci) shelf.style.setProperty('--mid', ci.getBoundingClientRect().top + ci.offsetHeight / 2 - shelf.getBoundingClientRect().top + 'px');
+      if (can) {
+        const f = covers.clientWidth / covers.scrollWidth;
+        bar.style.setProperty('--bw', f * 100 + '%');
+        bar.style.setProperty('--bx', (x / max) * (1 / f - 1) * 100 + '%');
+      }
+    };
+    covers.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(covers);
+    sync();
+    // a page at a time, landing on a card's edge and never past the end (a smooth scroll aimed beyond
+    // the end does not move at all while the row snaps); at the end the row gives a little
+    const page = dir => {
+      const max = covers.scrollWidth - covers.clientWidth, x = covers.scrollLeft;
+      if ((dir > 0 && x >= max - 2) || (dir < 0 && x <= 2)) {
+        const c = dir > 0 ? 'bump-r' : 'bump-l';
+        covers.classList.remove('bump-l', 'bump-r'); covers.offsetWidth; covers.classList.add(c);
+        return;
+      }
+      const p = pad(), o = covers.getBoundingClientRect(), view = covers.clientWidth - 2 * p;
+      const cards = [...covers.querySelectorAll('.cover')].map(c => {
+        const r = c.getBoundingClientRect(), v = r.left - o.left + x - p;
+        return [v, v + r.width];
+      });
+      const to = dir > 0
+        ? Math.min(max, (cards.find(([, e]) => e > x + view + 1) || [max])[0])   // the first card not wholly in view leads
+        : Math.max(0, (cards.find(([v]) => v >= x - view - 1) || [0])[0]);      // a screen back, on a card's edge
+      covers.scrollTo({ left: to, behavior: how() });
+    };
+    shelf.querySelector('.prev').addEventListener('click', () => page(-1));
+    shelf.querySelector('.next').addEventListener('click', () => page(1));
+    covers.addEventListener('animationend', () => covers.classList.remove('bump-l', 'bump-r'));
+    covers.addEventListener('click', e => {
+      const b = e.target.closest('.cover');
+      if (!b) return;
+      const r = b.getBoundingClientRect(), o = covers.getBoundingClientRect(), p = pad();
+      if (r.left < o.left + p - 1 || r.right > o.right - p + 1) b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: how() });
+    });
+  }
+
   /* ── The viewer ── */
   const lb = document.getElementById('lb');
   const img = document.getElementById('lbimg');

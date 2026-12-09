@@ -126,13 +126,18 @@
     </header>
 
     <!-- Glass covers filter the wall below (gallery.js). The series are also in SERIES at the foot of this page. -->
-    <nav class="covers" id="covers" aria-label="Series">
-        <button class="cover glass" data-s="all" aria-pressed="true"><span class="ci all"><img src="assets/images/gallery/mini/photo6.webp" alt="" /><img src="assets/images/gallery/mini/photo17.webp" alt="" /><img src="assets/images/gallery/mini/photo13.webp" alt="" /><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>All</b><small>18 photographs</small></button>
-        <button class="cover glass" data-s="0" aria-pressed="false" data-story="works/kexue-island.html"><span class="ci"><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>A Winter&#x27;s Light</b><small>Hefei · December 2023 · 4</small></button>
-        <button class="cover glass" data-s="1" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo5.webp" alt="" /></span><b>Hongcun</b><small>Anhui · April 2024 · 8</small></button>
-        <button class="cover glass" data-s="2" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo1.webp" alt="" /></span><b>Along the Water</b><small>2023 – 2024 · 4</small></button>
-        <button class="cover glass" data-s="3" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo17.webp" alt="" /></span><b>A New Chapter</b><small>Vancouver · September 2026 · 2</small></button>
-    </nav>
+    <div class="shelf" id="shelf">
+      <nav class="covers" id="covers" aria-label="Series">
+          <button class="cover glass" data-s="all" aria-pressed="true"><span class="ci all"><img src="assets/images/gallery/mini/photo6.webp" alt="" /><img src="assets/images/gallery/mini/photo17.webp" alt="" /><img src="assets/images/gallery/mini/photo13.webp" alt="" /><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>All</b><small>18 photographs</small></button>
+          <button class="cover glass" data-s="0" aria-pressed="false" data-story="works/kexue-island.html"><span class="ci"><img src="assets/images/gallery/mini/photo2.webp" alt="" /></span><b>A Winter&#x27;s Light</b><small>Hefei · December 2023 · 4</small></button>
+          <button class="cover glass" data-s="1" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo5.webp" alt="" /></span><b>Hongcun</b><small>Anhui · April 2024 · 8</small></button>
+          <button class="cover glass" data-s="2" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo1.webp" alt="" /></span><b>Along the Water</b><small>2023 – 2024 · 4</small></button>
+          <button class="cover glass" data-s="3" aria-pressed="false"><span class="ci"><img src="assets/images/gallery/mini/photo17.webp" alt="" /></span><b>A New Chapter</b><small>Vancouver · September 2026 · 2</small></button>
+      </nav>
+      <button class="shelf-go prev glass" type="button" aria-label="Earlier series" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+      <button class="shelf-go next glass" type="button" aria-label="More series" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button>
+      <span class="shelf-bar" aria-hidden="true"><i></i></span>
+    </div>
     <p class="story" id="story" aria-live="polite"></p>
 
     <!-- Every photograph, in series order. src = thumbnail; the link goes to the large copy, which the viewer shows.
