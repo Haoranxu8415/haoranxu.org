@@ -1,6 +1,6 @@
 # haoranxu.org
 
-Personal portfolio of Haoran Xu — student at UBC Sauder BUCS, building at the intersection of business, design, and technology.
+Personal portfolio of Haoran Xu — first-year BCom at UBC Sauder (BUCS), building at the intersection of business, design, and technology.
 
 **Live site:** [haoranxu.org](https://haoranxu.org)
 
@@ -8,7 +8,11 @@ Personal portfolio of Haoran Xu — student at UBC Sauder BUCS, building at the 
 
 ## Design System
 
-Light: paper, glass, gold light. Paper ground (#FBFAF7 → #ECE6DA), ink text, frosted glass panels, and gold used as light — a seam of light under links, pools of light behind the hero, the kit as solid gold blocks. One typeface, Inter Tight (a second word set lighter, in bronze). Tokens are CSS custom properties in `assets/css/style.css` §1.
+Light: paper, glass, gold light. Paper ground (#FBFAF7 → #ECE6DA), ink text, frosted glass panels, and gold used as light — pools of light behind the hero and under the three doors, the kit as solid gold blocks. One typeface, Inter Tight (a second word set lighter, in bronze). Tokens are CSS custom properties in `assets/css/style.css` §1.
+
+Gold lines, each by what it does: a link on its own (`.seam`) has a faint full-width hairline, and the gold runs over it on hover; a link inside writing is bronze, and a line draws in on hover; a hairline that divides (`--rule` + `--cut`) is one strength, with a white line under it so it reads as cut into glass; a short marker (the end of a note, the shelf track) is a thread of light fading at both ends.
+
+Controls are one family (`.ctl`): a circle, capsule or card in three sizes (`s` 36, `m` 44, `l` 56 px), one glass, line icons (`.ico`, 1.6 stroke). Hover lifts it (arrows move their own way instead), a press scales it to .95, and the selected one is lifted and lit, its label in bronze.
 
 Motion (style.css §6, all off under `prefers-reduced-motion`): on arrival the glass condenses in, then what is on it (`data-in`, pure CSS); cards stand up from further away as they scroll into view (`data-sc`, main.js); glass lifts under the pointer (`.lift`, hover devices only); between pages the old page sinks and the new one rises (cross-document view transitions, in browsers that support them).
 
@@ -26,9 +30,9 @@ Motion (style.css §6, all off under `prefers-reduced-motion`): on arrival the g
 
 ```
 index.html              Home (served at /)
-gallery.html            Photography: glass covers filter one wall; a viewer with swipe (#photoN opens one)
+gallery.html            Photography: the series as glass covers on a shelf that slides; a viewer with swipe (#photoN opens one)
 works.html              Works: the newest as a feature, the rest as a list
-notes.html              Writing: an index; a note rises as a glass sheet (#post-N opens one)
+notes.html              Writing: an index; a note rises as a glass sheet (#post-N opens one), "← Later" / "Earlier →" at its foot
 contact.html            Contact and social links
 404.html                Not-found page (absolute links — served at any path); sends old /home.html links to /
 sitemap.xml, robots.txt Search engines: page list; robots keeps /posts/ (note bodies) out of search
@@ -43,8 +47,8 @@ assets/
   fonts/                Inter Tight variable woff2 (latin, latin-ext) + OFL licence
   js/data.js            Single source of truth: WORKS + POSTS arrays
   js/main.js            Every page: navbar glass + capsule, phone menu, scroll reveal, Copy, Vancouver time
-  js/home.js            Home: the kit around the print, latest line, three doors, pointer depth
-  js/gallery.js         Gallery: cover filter, viewer (arrows, keys, swipe), #photoN
+  js/home.js            Home: the kit around the print, latest line, three doors, pointer depth, the Scroll capsule
+  js/gallery.js         Gallery: the shelf of covers (filter, arrows, track), viewer (arrows, keys, swipe), #photoN
   js/notes.js           Notes: index, glass sheet (pull down to close on a phone), #post-N
   images/
     favicon.svg, icon*.png  Site icon "Hx" (letters as outlines); favicon.ico is at the root
@@ -119,6 +123,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 - **Latest line** — "Now researching" (newest `WORKS` entry) and "Lately writing" (newest `POSTS` entry) alternate every 3.2 s. Nothing to edit by hand.
 - **Kit** — the `KIT` list: `name` (shown on hover), `vb` (the SVG viewBox) and `svg` (solid gold shapes painted with the gradients in `_partials/nav.html`). Where each piece sits: `DESK` and `PHONE` (`[kit index, left %, top %, width, tilt]`).
 - **Three doors** — Gallery / Works / Notes cards, built from `data.js`; the gallery door's photos are `mini/` images listed in home.js.
+- **Scroll capsule** — a small glass "Scroll ↓" in the bottom right of the first screen. A click glides to the doors and centres them under the navbar (on a phone the first door stops just under it). It goes after the first scroll, and is never shown where it would cover words.
 
 ### Navigation
 
