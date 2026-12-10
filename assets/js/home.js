@@ -140,4 +140,55 @@
     hero.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; go(); });
     hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
   }
+
+  /* ── More below: a glass capsule in the corner of the first screen ──
+     A click glides down to the three doors and sets them in the middle of the space under the navbar
+     pill; if they are taller than that space (a phone, where they stack), the first one stops 24 px under it.
+     Touching the wheel, the trackpad or the screen on the way hands the page straight back. */
+  const doors = document.getElementById('doors');
+  const more = document.createElement('button');
+  more.type = 'button'; more.className = 'more';
+  more.innerHTML = 'Scroll<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" /></svg>';
+  more.setAttribute('aria-label', 'Scroll down to the sections');
+  document.body.appendChild(more);
+
+  const NAV_B = 62;   // the bottom of the navbar pill once the page has scrolled (top 10 + height 52)
+  const target = () => {
+    const r = doors.getBoundingClientRect(), pad = parseFloat(getComputedStyle(doors).paddingTop) || 0;
+    const top = r.top + pad + scrollY, h = r.bottom - r.top - pad, room = innerHeight - NAV_B;
+    const y = h <= room - 48 ? top - NAV_B - (room - h) / 2 : top - NAV_B - 24;
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+  };
+  let glide = 0;
+  const stop = () => { cancelAnimationFrame(glide); glide = 0; };
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, stop, { passive: true }));
+  const down = () => {
+    const from = scrollY, to = target(), dist = to - from;
+    if (REDUCED || Math.abs(dist) < 2) { scrollTo(0, to); return; }
+    const dur = Math.min(1300, 700 + Math.abs(dist) * .45), t0 = performance.now();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // in and out, so it starts and lands softly
+    stop();
+    const step = now => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, from + dist * ease(t)); glide = t < 1 ? requestAnimationFrame(step) : 0; };
+    glide = requestAnimationFrame(step);
+  };
+  more.addEventListener('click', down);
+
+  // only on a fresh visit at the top: a page that comes back already scrolled never shows it
+  const away = () => scrollY > 40;
+  const leave = () => { if (!away()) return; more.classList.add('gone'); removeEventListener('scroll', leave); setTimeout(() => more.remove(), 600); };
+  addEventListener('scroll', leave, { passive: true });
+  // and only where it covers no words: on a short phone the text reaches the corner, and running past the
+  // edge already says there is more
+  const covers = () => {
+    const m = more.getBoundingClientRect();
+    const walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT), r = document.createRange();
+    for (let t; (t = walk.nextNode());) {
+      if (!t.data.trim()) continue;
+      r.selectNodeContents(t);
+      for (const b of r.getClientRects())   // each line of words, not the whole block it sits in
+        if (b.width && b.right > m.left - 8 && b.left < m.right + 8 && b.bottom > m.top - 8 && b.top < m.bottom + 8) return true;
+    }
+    return false;
+  };
+  setTimeout(() => { if (away() || covers()) { more.remove(); removeEventListener('scroll', leave); } else more.classList.add('on'); }, 1400);
 })();
