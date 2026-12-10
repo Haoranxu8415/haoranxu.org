@@ -57,8 +57,9 @@
       `${meta(p)}<h2 id="sheet-t">${p.title}</h2><div class="prose">${body}</div>` +
       `<p class="end">${formatDate(p.date)}</p>` +
       `<div class="nx">` +
-        (earlier ? `<button data-i="${i + 1}"><span class="k">← Earlier</span><br><span class="seam">${earlier.title}</span></button>` : '<span></span>') +
-        (later ? `<button class="later" data-i="${i - 1}"><span class="k">Later →</span><br><span class="seam">${later.title}</span></button>` : '') +
+        // the list runs newest first, so reading on (to the right) is the earlier note, as it is going down the list
+        (later ? `<button data-i="${i - 1}"><span class="k">← Later</span><br><span class="seam">${later.title}</span></button>` : '<span></span>') +
+        (earlier ? `<button class="on-r" data-i="${i + 1}"><span class="k">Earlier →</span><br><span class="seam">${earlier.title}</span></button>` : '') +
       `</div>`;
     sc.querySelectorAll('.prose a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
     sc.scrollTop = 0;

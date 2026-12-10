@@ -541,14 +541,14 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
 .sheet .x { position: absolute; top: 16px; right: 16px; z-index: 2; }
 .sheet .sc > h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; margin: 12px 0 28px; }
 .sheet .nx { display: flex; justify-content: space-between; gap: 16px; margin-top: 44px; padding-top: 20px; border-top: .5px solid var(--rule); box-shadow: var(--cut); }
-.sheet .nx button { text-align: left; } .sheet .nx button.later { text-align: right; }
+.sheet .nx button { text-align: left; } .sheet .nx button.on-r { text-align: right; }
 .sheet .end { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-3); margin-top: 26px; }
 .sheet .end::before { content: ''; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--bronze) 30%, var(--gold) 70%, transparent); }
 @media (hover: hover) and (pointer: fine) { .sheet .grab { display: none; } }
 @media (max-width: 900px) {
   .list a { grid-template-columns: 1fr; gap: 6px; padding: 22px 16px; } .list .t { text-align: left; }
   .sheet .pg { top: 24px; border-radius: 22px 22px 0 0; } .sheet .sc { padding-top: 64px; } .sheet .x { top: 12px; right: 12px; background: rgba(255,255,255,.9); }
-  .sheet .nx { flex-direction: column; gap: 18px; } .sheet .nx button.later { text-align: left; padding-top: 18px; border-top: .5px solid var(--rule); box-shadow: var(--cut); }
+  .sheet .nx { flex-direction: column; gap: 18px; } .sheet .nx button.on-r { text-align: left; padding-top: 18px; border-top: .5px solid var(--rule); box-shadow: var(--cut); }
 }
 @media (hover: none) {
   .list a { border-radius: 0; padding-left: 2px; padding-right: 2px; }
