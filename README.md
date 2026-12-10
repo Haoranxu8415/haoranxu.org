@@ -163,7 +163,7 @@ Two licences, one for each kind of thing in this repository:
 
 **Code** (HTML, CSS, JavaScript, the build script): [MIT License](LICENSE)
 
-**Content** (photographs, writing in `posts/` and on the pages, images, design work): [CC BY-NC-SA 4.0](CC-BY-NC-SA-4.0) — attribution required, non-commercial, share-alike. The MIT licence does not cover any of it.
+**Content** (photographs, writing in `posts/` and on the pages, images, design work): [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0) — attribution required, non-commercial, share-alike. The MIT licence does not cover any of it.
 
 The self-hosted font and the inlined brand icons keep their own licences (see Tech Stack).
 
