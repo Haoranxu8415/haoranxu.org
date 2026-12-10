@@ -338,6 +338,7 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
 .hello .soc { position: relative; display: flex; justify-content: center; gap: 26px; margin-top: 30px; font-size: 13.5px; color: var(--ink-2); }
 .hello .soc a:hover { color: var(--ink); }
 .hello .loc { position: relative; margin-top: 60px; font-size: 12px; color: var(--ink-3); }
+.hello .loc a, .where a { color: inherit; } .hello .loc a:hover, .where a:hover { color: var(--ink); }
 /* the hero's own entrance: the print condenses, then the name, the kit, the words */
 .hero .print .block { animation: condense-block .9s var(--ease) backwards; }
 .hero .nm { animation: appear .9s ease .45s backwards; }

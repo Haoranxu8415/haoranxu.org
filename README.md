@@ -159,8 +159,12 @@ The workflow stamps every CSS/JS reference in the HTML with the commit (`style.c
 
 ## License
 
-**Code** (HTML, CSS, JavaScript): [MIT License](LICENSE)
+Two licences, one for each kind of thing in this repository:
 
-**Content** (photography, writing, design work): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — attribution required, non-commercial, share-alike.
+**Code** (HTML, CSS, JavaScript, the build script): [MIT License](LICENSE)
+
+**Content** (photographs, writing in `posts/` and on the pages, images, design work): [CC BY-NC-SA 4.0](LICENSE-CONTENT) — attribution required, non-commercial, share-alike. The MIT licence does not cover any of it.
+
+The self-hosted font and the inlined brand icons keep their own licences (see Tech Stack).
 
 © 2026 Haoran Xu
