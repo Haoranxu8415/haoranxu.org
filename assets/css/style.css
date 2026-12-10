@@ -325,13 +325,13 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
   .door .mosaic { grid-row: 3 / 7; align-self: end; margin-top: 12px; }
   .door .stats, .door .x { margin-top: 14px; }
 }
-/* overflow-y: clip keeps the light from hanging past the foot of the page */
-.hello { position: relative; text-align: center; padding-top: clamp(90px, 16vh, 160px); padding-bottom: 40px; overflow-y: clip; }
+/* the light is not cut at the top of the footer: it lives in a box that reaches up behind the three doors,
+   so it rises through their glass, and that box clips only at the foot of the page and the screen's sides */
+.hello { position: relative; text-align: center; padding-top: clamp(90px, 16vh, 160px); padding-bottom: 40px; }
+.hello .beam { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: -560px; bottom: 0; overflow: clip; pointer-events: none; }
 /* the same slanting window light as the top of the page */
-.hello .pool { width: 1200px; height: 320px; left: calc(50% - 700px); top: 30px; transform: rotate(-22deg); filter: blur(26px);
+.hello .pool { width: 1300px; height: 340px; left: calc(50% - 760px); top: 470px; transform: rotate(-22deg); filter: blur(26px);
   background: radial-gradient(closest-side, rgba(227,203,152,1), rgba(227,203,152,.8) 50%, rgba(201,169,110,.3) 78%, transparent); }
-/* up to the wrap's full width it spans the screen, so clip the sides too: the light cannot widen the page on a phone or tablet */
-@media (max-width: 1240px) { .hello { overflow: clip; } }
 .hello h2 { position: relative; font-size: clamp(56px, 8vw, 120px); }
 .hello .mail { position: relative; display: inline-block; margin-top: 22px; font-size: 22px; }
 .hello .mail .seam { background-position: 50% 100%; }
@@ -358,7 +358,8 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
   .doors { grid-template-columns: 1fr; }
   .door { min-height: 0; }
   .door .peek { margin-top: 22px; }
-  .hello .pool { width: 640px; height: 180px; left: calc(50% - 380px); }
+  .hello .beam { top: -360px; }
+  .hello .pool { width: 640px; height: 180px; left: calc(50% - 380px); top: 330px; }
 }
 /* a tablet held upright: a larger print, a slightly smaller name */
 @media (min-width: 761px) and (max-aspect-ratio: 4/5) { .hero { --pw: min(28vw, 40vh, 340px); --fs: min(10vw, 19vh); } }
