@@ -327,7 +327,7 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
 }
 /* the light is not cut at the top of the footer: it lives in a box that reaches up behind the three doors,
    so it rises through their glass, and that box clips only at the foot of the page and the screen's sides */
-.hello { position: relative; text-align: center; padding-top: clamp(90px, 16vh, 160px); padding-bottom: 40px; }
+.hello { position: relative; padding-top: clamp(90px, 16vh, 160px); padding-bottom: 40px; }
 .hello .beam { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: -560px; bottom: 0; overflow: clip; pointer-events: none; }
 /* the same slanting window light as the top of the page */
 .hello .pool { width: 1300px; height: 340px; left: calc(50% - 760px); top: 470px; transform: rotate(-22deg); filter: blur(26px);
@@ -339,6 +339,22 @@ a:hover .seam, a:focus-visible .seam, a.seam:hover, a.seam:focus-visible, button
 .hello .soc a:hover { color: var(--ink); }
 .hello .loc { position: relative; margin-top: 60px; font-size: 12px; color: var(--ink-3); }
 .hello .loc a, .where a { color: inherit; } .hello .loc a:hover, .where a:hover { color: var(--ink); }
+/* the foot keeps the two edges of the doors above: the greeting starts at the left, the links end at the right
+   on the same baseline, and the small line under them does the same. On a phone everything starts at the left */
+.hello .say h2 { margin-left: -.05em; }
+.hello .base { position: relative; display: flex; justify-content: space-between; gap: 6px 24px; margin-top: 64px; font-size: 12px; color: var(--ink-3); }
+.hello .base .loc { margin-top: 0; }
+.hello .base .dream { color: var(--bronze); }
+@media (min-width: 761px) {
+  .hello .say { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .hello .reach { display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+  .hello .reach .mail, .hello .reach .soc { margin-top: 0; font-size: 16px; }
+  .hello .reach .soc { gap: 24px; }
+}
+@media (max-width: 760px) {
+  .hello .soc { justify-content: flex-start; }
+  .hello .base { flex-direction: column; margin-top: 60px; }
+}
 /* the hero's own entrance: the print condenses, then the name, the kit, the words */
 .hero .print .block { animation: condense-block .9s var(--ease) backwards; }
 .hero .nm { animation: appear .9s ease .45s backwards; }
