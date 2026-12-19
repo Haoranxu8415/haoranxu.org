@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    glide in with the right edge as the bar gathers */
 @media (min-width: 761px) {
   .nav.scrolled { left: max(12px, calc(50% - var(--pw, 760px) / 2)); right: max(12px, calc(50% - var(--pw, 760px) / 2)); }
-  .nav-links::after { content: ''; position: absolute; left: -11px; top: 50%; height: 14px; margin-top: -7px; width: 1px; opacity: 0; transition: opacity .35s;
+  .nav-links::after { content: ''; position: absolute; left: -18.5px; top: 50%; height: 14px; margin-top: -7px; width: 1px; opacity: 0; transition: opacity .35s;
     background: rgba(156,122,69,.5); transform: rotate(18deg); pointer-events: none; }
   .nav.scrolled .nav-links::after { opacity: 1; }
 }
